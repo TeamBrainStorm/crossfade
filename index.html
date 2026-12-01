@@ -1,0 +1,507 @@
+<!doctype html>
+<!--
+  Crossfade download page: plain HTML, CSS and a little JavaScript.
+  No build step and nothing loaded from other sites.
+
+  WHERE THE DOWNLOADS COME FROM: change it on the <html> tag below, and only there.
+
+    data-download-base  The folder URL the files are downloaded from. Each
+                        download link is this value followed by the file name,
+                        e.g. <base>Crossfade-0.1.0-macos-arm64.dmg
+                          GitHub releases:   https://github.com/OWNER/REPO/releases/latest/download/
+                          Next to this page: ./  (or downloads/ for a sub-folder)
+                          Any other host:    https://files.example.com/crossfade/
+    data-repo-url       The releases page linked in the footer. Leave it
+                        empty ("") to hide that link.
+
+  site.js reads both when the page loads. With JavaScript turned off the
+  download links fall back to the bare file name, relative to this page.
+  When the version changes, update the file names (data-file="...") and sizes.
+-->
+<html lang="en"
+      data-download-base="https://github.com/TeamBrainStorm/crossfade/releases/latest/download/"
+      data-repo-url="https://github.com/TeamBrainStorm/crossfade/releases">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossfade: DJ software for macOS and Windows</title>
+  <meta name="description" content="Crossfade is independent DJ software for macOS and Windows: two or four decks, live stem separation, 28 effects, a sampler, DVS and controller mappings. No subscription.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2e2e2e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Decorative waveforms (ui_wave.rs style), drawn once and reused. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="wf-a" viewBox="0 0 480 64" preserveAspectRatio="none"><path d="M58 0V64M90 0V64M122 0V64M186 0V64M218 0V64M250 0V64M314 0V64M346 0V64M378 0V64M442 0V64M474 0V64" style="stroke:var(--grid-lo)" vector-effect="non-scaling-stroke"/><path d="M26 0V64M154 0V64M282 0V64M410 0V64" style="stroke:var(--grid-hi)" vector-effect="non-scaling-stroke"/><path d="M0 22.7h1.5v18.7h-1.5zM2 23.5h1.5v17.0h-1.5zM4 23.3h1.5v17.4h-1.5zM6 24.4h1.5v15.3h-1.5zM8 24.0h1.5v15.9h-1.5zM10 23.3h1.5v17.5h-1.5zM12 23.8h1.5v16.4h-1.5zM14 24.5h1.5v15.0h-1.5zM16 25.1h1.5v13.8h-1.5zM18 24.7h1.5v14.7h-1.5zM20 25.1h1.5v13.8h-1.5zM22 25.1h1.5v13.8h-1.5zM24 24.7h1.5v14.6h-1.5zM26 14.4h1.5v35.2h-1.5zM28 17.8h1.5v28.4h-1.5zM30 20.1h1.5v23.7h-1.5zM32 20.5h1.5v23.0h-1.5zM34 20.9h1.5v22.3h-1.5zM36 22.1h1.5v19.8h-1.5zM38 22.9h1.5v18.2h-1.5zM40 22.5h1.5v18.9h-1.5zM42 22.9h1.5v18.2h-1.5zM44 22.0h1.5v20.1h-1.5zM46 24.3h1.5v15.5h-1.5zM48 24.6h1.5v14.7h-1.5zM50 24.8h1.5v14.4h-1.5zM52 24.7h1.5v14.5h-1.5zM54 24.3h1.5v15.4h-1.5zM56 25.1h1.5v13.8h-1.5zM58 15.6h1.5v32.8h-1.5zM60 17.4h1.5v29.2h-1.5zM62 20.7h1.5v22.7h-1.5zM64 21.5h1.5v20.9h-1.5zM66 23.2h1.5v17.7h-1.5zM68 23.9h1.5v16.3h-1.5zM70 24.2h1.5v15.6h-1.5zM72 24.1h1.5v15.7h-1.5zM74 23.7h1.5v16.6h-1.5zM76 24.2h1.5v15.7h-1.5zM78 25.2h1.5v13.5h-1.5zM80 25.6h1.5v12.8h-1.5zM82 25.9h1.5v12.1h-1.5zM84 25.6h1.5v12.7h-1.5zM86 25.9h1.5v12.2h-1.5zM88 26.4h1.5v11.2h-1.5zM90 18.9h1.5v26.2h-1.5zM92 20.6h1.5v22.9h-1.5zM94 22.3h1.5v19.5h-1.5zM96 23.4h1.5v17.1h-1.5zM98 24.7h1.5v14.6h-1.5zM100 24.5h1.5v15.0h-1.5zM102 25.8h1.5v12.3h-1.5zM104 25.9h1.5v12.3h-1.5zM106 24.9h1.5v14.3h-1.5zM108 25.7h1.5v12.6h-1.5zM110 26.4h1.5v11.2h-1.5zM112 26.9h1.5v10.2h-1.5zM114 26.5h1.5v11.0h-1.5zM116 26.5h1.5v11.1h-1.5zM118 26.6h1.5v10.7h-1.5zM120 26.4h1.5v11.2h-1.5zM122 20.3h1.5v23.4h-1.5zM124 20.9h1.5v22.2h-1.5zM126 23.0h1.5v18.1h-1.5zM128 23.7h1.5v16.5h-1.5zM130 24.4h1.5v15.1h-1.5zM132 24.4h1.5v15.2h-1.5zM134 24.6h1.5v14.7h-1.5zM136 25.3h1.5v13.3h-1.5zM138 24.3h1.5v15.4h-1.5zM140 25.0h1.5v13.9h-1.5zM142 25.4h1.5v13.1h-1.5zM144 25.5h1.5v13.0h-1.5zM146 25.2h1.5v13.6h-1.5zM148 25.3h1.5v13.4h-1.5zM150 25.8h1.5v12.4h-1.5zM152 25.7h1.5v12.7h-1.5zM154 16.8h1.5v30.4h-1.5zM156 19.6h1.5v24.9h-1.5zM158 20.9h1.5v22.1h-1.5zM160 22.3h1.5v19.5h-1.5zM162 23.0h1.5v18.0h-1.5zM164 23.5h1.5v16.9h-1.5zM166 23.0h1.5v18.0h-1.5zM168 24.1h1.5v15.8h-1.5zM170 23.0h1.5v18.1h-1.5zM172 22.9h1.5v18.2h-1.5zM174 23.7h1.5v16.5h-1.5zM176 24.7h1.5v14.5h-1.5zM178 24.4h1.5v15.2h-1.5zM180 24.3h1.5v15.3h-1.5zM182 24.0h1.5v16.0h-1.5zM184 27.6h1.5v8.8h-1.5zM186 21.6h1.5v20.9h-1.5zM188 23.1h1.5v17.7h-1.5zM190 24.3h1.5v15.4h-1.5zM192 24.8h1.5v14.3h-1.5zM194 24.6h1.5v14.8h-1.5zM196 24.8h1.5v14.4h-1.5zM198 25.8h1.5v12.5h-1.5zM200 25.8h1.5v12.4h-1.5zM202 24.9h1.5v14.3h-1.5zM204 24.8h1.5v14.3h-1.5zM206 25.5h1.5v12.9h-1.5zM208 25.4h1.5v13.2h-1.5zM210 25.6h1.5v12.7h-1.5zM212 25.8h1.5v12.4h-1.5zM214 25.3h1.5v13.4h-1.5zM216 25.2h1.5v13.6h-1.5zM218 15.8h1.5v32.4h-1.5zM220 16.4h1.5v31.2h-1.5zM222 19.4h1.5v25.2h-1.5zM224 20.6h1.5v22.8h-1.5zM226 21.1h1.5v21.9h-1.5zM228 21.5h1.5v21.1h-1.5zM230 22.8h1.5v18.5h-1.5zM232 21.8h1.5v20.5h-1.5zM234 20.6h1.5v22.9h-1.5zM236 20.5h1.5v23.0h-1.5zM238 22.2h1.5v19.6h-1.5z" style="fill:var(--played)"/><path d="M240 22.8h1.5v18.4h-1.5zM242 22.7h1.5v18.5h-1.5zM244 23.1h1.5v17.8h-1.5zM246 22.3h1.5v19.5h-1.5zM248 23.0h1.5v18.0h-1.5zM250 8.6h1.5v46.7h-1.5zM252 10.7h1.5v42.6h-1.5zM254 14.7h1.5v34.6h-1.5zM256 15.8h1.5v32.3h-1.5zM258 17.7h1.5v28.5h-1.5zM260 18.8h1.5v26.4h-1.5zM262 19.2h1.5v25.6h-1.5zM264 19.9h1.5v24.2h-1.5zM266 17.9h1.5v28.1h-1.5zM268 19.0h1.5v26.0h-1.5zM270 19.6h1.5v24.9h-1.5zM272 20.3h1.5v23.5h-1.5zM274 21.2h1.5v21.5h-1.5zM276 21.2h1.5v21.6h-1.5zM278 21.1h1.5v21.8h-1.5zM280 21.2h1.5v21.6h-1.5zM282 8.4h1.5v47.1h-1.5zM284 8.6h1.5v46.9h-1.5zM286 12.4h1.5v39.1h-1.5zM288 15.5h1.5v33.0h-1.5zM290 16.8h1.5v30.5h-1.5zM292 18.6h1.5v26.8h-1.5zM294 19.3h1.5v25.4h-1.5zM296 19.4h1.5v25.2h-1.5zM298 18.2h1.5v27.7h-1.5zM300 17.3h1.5v29.3h-1.5zM302 20.8h1.5v22.3h-1.5zM304 21.3h1.5v21.4h-1.5zM306 19.9h1.5v24.3h-1.5zM308 20.7h1.5v22.6h-1.5zM310 21.5h1.5v21.1h-1.5zM312 20.9h1.5v22.2h-1.5zM314 8.8h1.5v46.4h-1.5zM316 9.6h1.5v44.7h-1.5zM318 12.5h1.5v39.1h-1.5zM320 14.5h1.5v35.0h-1.5zM322 16.3h1.5v31.5h-1.5zM324 18.2h1.5v27.5h-1.5zM326 18.8h1.5v26.5h-1.5zM328 19.7h1.5v24.5h-1.5zM330 17.1h1.5v29.9h-1.5zM332 18.0h1.5v28.1h-1.5zM334 19.7h1.5v24.5h-1.5zM336 20.7h1.5v22.5h-1.5zM338 21.1h1.5v21.8h-1.5zM340 20.2h1.5v23.5h-1.5zM342 20.1h1.5v23.9h-1.5zM344 20.4h1.5v23.3h-1.5zM346 5.9h1.5v52.3h-1.5zM348 8.7h1.5v46.7h-1.5zM350 13.1h1.5v37.8h-1.5zM352 16.1h1.5v31.8h-1.5zM354 16.7h1.5v30.7h-1.5zM356 18.0h1.5v27.9h-1.5zM358 19.5h1.5v25.1h-1.5zM360 20.0h1.5v24.0h-1.5zM362 18.1h1.5v27.7h-1.5zM364 18.5h1.5v26.9h-1.5zM366 19.9h1.5v24.2h-1.5zM368 19.7h1.5v24.7h-1.5zM370 20.7h1.5v22.6h-1.5zM372 20.0h1.5v24.0h-1.5zM374 20.0h1.5v23.9h-1.5zM376 20.2h1.5v23.6h-1.5zM378 7.5h1.5v48.9h-1.5zM380 10.7h1.5v42.6h-1.5zM382 14.5h1.5v34.9h-1.5zM384 16.2h1.5v31.6h-1.5zM386 17.4h1.5v29.2h-1.5zM388 17.4h1.5v29.1h-1.5zM390 17.7h1.5v28.6h-1.5zM392 18.4h1.5v27.1h-1.5zM394 17.7h1.5v28.6h-1.5zM396 17.7h1.5v28.6h-1.5zM398 19.7h1.5v24.6h-1.5zM400 21.2h1.5v21.7h-1.5zM402 20.4h1.5v23.3h-1.5zM404 20.1h1.5v23.9h-1.5zM406 20.4h1.5v23.2h-1.5zM408 20.5h1.5v22.9h-1.5zM410 7.1h1.5v49.8h-1.5zM412 10.8h1.5v42.4h-1.5zM414 13.0h1.5v38.0h-1.5zM416 15.8h1.5v32.3h-1.5zM418 16.0h1.5v32.0h-1.5zM420 16.7h1.5v30.6h-1.5zM422 18.7h1.5v26.6h-1.5zM424 19.3h1.5v25.4h-1.5zM426 16.7h1.5v30.6h-1.5zM428 17.5h1.5v28.9h-1.5zM430 20.8h1.5v22.4h-1.5zM432 21.1h1.5v21.8h-1.5zM434 21.2h1.5v21.6h-1.5zM436 20.1h1.5v23.8h-1.5zM438 20.4h1.5v23.3h-1.5zM440 21.5h1.5v20.9h-1.5zM442 5.8h1.5v52.4h-1.5zM444 8.1h1.5v47.7h-1.5zM446 13.3h1.5v37.3h-1.5zM448 15.8h1.5v32.4h-1.5zM450 16.6h1.5v30.8h-1.5zM452 18.5h1.5v27.0h-1.5zM454 19.5h1.5v25.0h-1.5zM456 18.2h1.5v27.6h-1.5zM458 17.3h1.5v29.3h-1.5zM460 18.0h1.5v28.1h-1.5zM462 19.5h1.5v25.1h-1.5zM464 20.6h1.5v22.9h-1.5zM466 20.0h1.5v24.0h-1.5zM468 20.2h1.5v23.6h-1.5zM470 21.4h1.5v21.3h-1.5zM472 21.4h1.5v21.3h-1.5zM474 7.8h1.5v48.4h-1.5zM476 10.6h1.5v42.8h-1.5zM478 13.5h1.5v36.9h-1.5z" style="fill:currentColor"/></symbol>
+    <symbol id="wf-b" viewBox="0 0 480 64" preserveAspectRatio="none"><path d="M42 0V64M72 0V64M102 0V64M162 0V64M192 0V64M222 0V64M282 0V64M312 0V64M342 0V64M402 0V64M432 0V64M462 0V64" style="stroke:var(--grid-lo)" vector-effect="non-scaling-stroke"/><path d="M12 0V64M132 0V64M252 0V64M372 0V64" style="stroke:var(--grid-hi)" vector-effect="non-scaling-stroke"/><path d="M0 22.7h1.5v18.5h-1.5zM2 22.1h1.5v19.7h-1.5zM4 22.3h1.5v19.3h-1.5zM6 22.6h1.5v18.8h-1.5zM8 23.0h1.5v17.9h-1.5zM10 20.6h1.5v22.9h-1.5zM12 9.8h1.5v44.4h-1.5zM14 14.7h1.5v34.5h-1.5zM16 16.6h1.5v30.9h-1.5zM18 18.5h1.5v27.0h-1.5zM20 20.0h1.5v24.1h-1.5zM22 20.0h1.5v23.9h-1.5zM24 18.5h1.5v26.9h-1.5zM26 20.0h1.5v24.0h-1.5zM28 20.7h1.5v22.6h-1.5zM30 21.9h1.5v20.3h-1.5zM32 22.1h1.5v19.9h-1.5zM34 22.5h1.5v19.1h-1.5zM36 21.1h1.5v21.8h-1.5zM38 19.8h1.5v24.5h-1.5zM40 19.6h1.5v24.9h-1.5zM42 10.6h1.5v42.7h-1.5zM44 14.9h1.5v34.3h-1.5zM46 15.9h1.5v32.1h-1.5zM48 17.0h1.5v30.0h-1.5zM50 19.0h1.5v26.1h-1.5zM52 16.3h1.5v31.5h-1.5zM54 18.2h1.5v27.6h-1.5zM56 20.8h1.5v22.3h-1.5zM58 20.1h1.5v23.9h-1.5zM60 21.5h1.5v21.0h-1.5zM62 20.4h1.5v23.2h-1.5zM64 21.4h1.5v21.3h-1.5zM66 19.5h1.5v25.0h-1.5zM68 20.0h1.5v24.0h-1.5zM70 21.6h1.5v20.8h-1.5zM72 11.3h1.5v41.5h-1.5zM74 14.3h1.5v35.5h-1.5zM76 14.1h1.5v35.9h-1.5zM78 17.2h1.5v29.6h-1.5zM80 15.3h1.5v33.4h-1.5zM82 17.6h1.5v28.8h-1.5zM84 18.6h1.5v26.9h-1.5zM86 19.3h1.5v25.4h-1.5zM88 20.0h1.5v24.0h-1.5zM90 20.3h1.5v23.4h-1.5zM92 20.9h1.5v22.2h-1.5zM94 19.0h1.5v26.1h-1.5zM96 20.3h1.5v23.5h-1.5zM98 21.5h1.5v20.9h-1.5zM100 21.1h1.5v21.8h-1.5zM102 11.3h1.5v41.4h-1.5zM104 11.9h1.5v40.3h-1.5zM106 14.2h1.5v35.6h-1.5zM108 15.2h1.5v33.6h-1.5zM110 16.5h1.5v30.9h-1.5zM112 19.1h1.5v25.9h-1.5zM114 19.9h1.5v24.1h-1.5zM116 19.4h1.5v25.2h-1.5zM118 20.9h1.5v22.2h-1.5zM120 21.9h1.5v20.3h-1.5zM122 20.4h1.5v23.3h-1.5zM124 19.4h1.5v25.2h-1.5zM126 21.0h1.5v22.0h-1.5zM128 21.9h1.5v20.2h-1.5zM130 22.0h1.5v19.9h-1.5zM132 11.1h1.5v41.8h-1.5zM134 13.3h1.5v37.5h-1.5zM136 15.0h1.5v34.0h-1.5zM138 15.6h1.5v32.9h-1.5zM140 18.6h1.5v26.7h-1.5zM142 19.5h1.5v25.1h-1.5zM144 21.0h1.5v22.1h-1.5zM146 21.5h1.5v21.0h-1.5zM148 21.7h1.5v20.7h-1.5zM150 19.3h1.5v25.3h-1.5zM152 20.7h1.5v22.7h-1.5zM154 22.1h1.5v19.8h-1.5zM156 22.7h1.5v18.5h-1.5zM158 23.2h1.5v17.7h-1.5zM160 23.3h1.5v17.3h-1.5zM162 11.9h1.5v40.3h-1.5zM164 12.9h1.5v38.2h-1.5zM166 15.9h1.5v32.2h-1.5zM168 18.3h1.5v27.4h-1.5zM170 19.5h1.5v25.1h-1.5zM172 20.0h1.5v24.1h-1.5zM174 20.6h1.5v22.8h-1.5zM176 22.0h1.5v20.0h-1.5zM178 19.9h1.5v24.2h-1.5zM180 20.3h1.5v23.4h-1.5zM182 22.7h1.5v18.5h-1.5zM184 22.5h1.5v18.9h-1.5zM186 23.2h1.5v17.5h-1.5zM188 23.5h1.5v16.9h-1.5zM190 23.8h1.5v16.4h-1.5zM192 11.8h1.5v40.4h-1.5zM194 16.0h1.5v31.9h-1.5zM196 19.3h1.5v25.4h-1.5zM198 19.2h1.5v25.6h-1.5zM200 20.3h1.5v23.4h-1.5zM202 21.6h1.5v20.8h-1.5zM204 21.7h1.5v20.6h-1.5zM206 22.0h1.5v20.1h-1.5zM208 22.0h1.5v20.0h-1.5zM210 23.6h1.5v16.8h-1.5zM212 23.7h1.5v16.7h-1.5zM214 24.1h1.5v15.7h-1.5zM216 24.4h1.5v15.2h-1.5zM218 24.2h1.5v15.6h-1.5zM220 22.2h1.5v19.7h-1.5zM222 12.9h1.5v38.2h-1.5zM224 17.1h1.5v29.8h-1.5zM226 19.3h1.5v25.4h-1.5zM228 20.9h1.5v22.2h-1.5zM230 20.7h1.5v22.6h-1.5zM232 22.1h1.5v19.8h-1.5zM234 21.0h1.5v22.0h-1.5zM236 22.5h1.5v19.0h-1.5zM238 23.8h1.5v16.3h-1.5z" style="fill:var(--played)"/><path d="M240 23.3h1.5v17.4h-1.5zM242 23.5h1.5v16.9h-1.5zM244 23.6h1.5v16.8h-1.5zM246 24.0h1.5v15.9h-1.5zM248 23.0h1.5v18.0h-1.5zM250 22.9h1.5v18.3h-1.5zM252 15.1h1.5v33.7h-1.5zM254 18.4h1.5v27.2h-1.5zM256 19.4h1.5v25.1h-1.5zM258 21.1h1.5v21.9h-1.5zM260 21.1h1.5v21.7h-1.5zM262 21.7h1.5v20.6h-1.5zM264 21.1h1.5v21.8h-1.5zM266 22.5h1.5v18.9h-1.5zM268 24.1h1.5v15.9h-1.5zM270 23.5h1.5v16.9h-1.5zM272 23.6h1.5v16.7h-1.5zM274 23.5h1.5v17.0h-1.5zM276 22.5h1.5v18.9h-1.5zM278 23.1h1.5v17.9h-1.5zM280 24.2h1.5v15.5h-1.5zM282 14.4h1.5v35.3h-1.5zM284 16.6h1.5v30.7h-1.5zM286 19.8h1.5v24.5h-1.5zM288 20.9h1.5v22.1h-1.5zM290 20.5h1.5v23.1h-1.5zM292 21.2h1.5v21.6h-1.5zM294 22.4h1.5v19.3h-1.5zM296 23.2h1.5v17.6h-1.5zM298 22.5h1.5v19.1h-1.5zM300 23.0h1.5v18.1h-1.5zM302 23.8h1.5v16.4h-1.5zM304 21.9h1.5v20.2h-1.5zM306 22.3h1.5v19.4h-1.5zM308 23.5h1.5v16.9h-1.5zM310 23.9h1.5v16.2h-1.5zM312 15.2h1.5v33.6h-1.5zM314 17.2h1.5v29.7h-1.5zM316 18.3h1.5v27.4h-1.5zM318 17.3h1.5v29.3h-1.5zM320 18.6h1.5v26.8h-1.5zM322 21.7h1.5v20.6h-1.5zM324 21.1h1.5v21.7h-1.5zM326 21.3h1.5v21.4h-1.5zM328 21.8h1.5v20.5h-1.5zM330 22.0h1.5v20.1h-1.5zM332 21.8h1.5v20.4h-1.5zM334 21.1h1.5v21.7h-1.5zM336 23.3h1.5v17.3h-1.5zM338 26.7h1.5v10.6h-1.5zM340 27.1h1.5v9.8h-1.5zM342 20.8h1.5v22.3h-1.5zM344 22.8h1.5v18.4h-1.5zM346 22.2h1.5v19.6h-1.5zM348 23.5h1.5v17.1h-1.5zM350 25.2h1.5v13.6h-1.5zM352 25.2h1.5v13.5h-1.5zM354 25.6h1.5v12.8h-1.5zM356 25.3h1.5v13.5h-1.5zM358 26.0h1.5v12.0h-1.5zM360 25.0h1.5v14.1h-1.5zM362 25.0h1.5v14.0h-1.5zM364 25.7h1.5v12.6h-1.5zM366 26.5h1.5v11.0h-1.5zM368 26.1h1.5v11.9h-1.5zM370 26.1h1.5v11.7h-1.5zM372 19.3h1.5v25.5h-1.5zM374 19.3h1.5v25.4h-1.5zM376 21.6h1.5v20.9h-1.5zM378 22.9h1.5v18.2h-1.5zM380 23.8h1.5v16.5h-1.5zM382 24.2h1.5v15.5h-1.5zM384 25.2h1.5v13.7h-1.5zM386 24.6h1.5v14.7h-1.5zM388 23.5h1.5v16.9h-1.5zM390 24.4h1.5v15.1h-1.5zM392 25.6h1.5v12.7h-1.5zM394 20.5h1.5v22.9h-1.5zM396 22.1h1.5v19.8h-1.5zM398 22.2h1.5v19.6h-1.5zM400 22.3h1.5v19.4h-1.5zM402 7.4h1.5v49.2h-1.5zM404 10.4h1.5v43.3h-1.5zM406 15.2h1.5v33.7h-1.5zM408 16.3h1.5v31.3h-1.5zM410 18.8h1.5v26.3h-1.5zM412 18.5h1.5v27.1h-1.5zM414 19.6h1.5v24.9h-1.5zM416 18.1h1.5v27.7h-1.5zM418 18.8h1.5v26.3h-1.5zM420 20.9h1.5v22.2h-1.5zM422 21.5h1.5v21.1h-1.5zM424 21.9h1.5v20.1h-1.5zM426 21.4h1.5v21.1h-1.5zM428 21.9h1.5v20.3h-1.5zM430 19.4h1.5v25.3h-1.5zM432 7.3h1.5v49.4h-1.5zM434 12.3h1.5v39.3h-1.5zM436 15.2h1.5v33.6h-1.5zM438 17.3h1.5v29.4h-1.5zM440 18.2h1.5v27.6h-1.5zM442 18.9h1.5v26.2h-1.5zM444 17.6h1.5v28.9h-1.5zM446 17.5h1.5v29.1h-1.5zM448 21.4h1.5v21.3h-1.5zM450 21.0h1.5v21.9h-1.5zM452 21.3h1.5v21.4h-1.5zM454 21.1h1.5v21.7h-1.5zM456 21.1h1.5v21.9h-1.5zM458 19.5h1.5v24.9h-1.5zM460 19.9h1.5v24.1h-1.5zM462 10.2h1.5v43.5h-1.5zM464 13.3h1.5v37.4h-1.5zM466 14.9h1.5v34.1h-1.5zM468 16.9h1.5v30.1h-1.5zM470 18.2h1.5v27.5h-1.5zM472 18.4h1.5v27.3h-1.5zM474 17.7h1.5v28.5h-1.5zM476 21.0h1.5v21.9h-1.5zM478 21.1h1.5v21.8h-1.5z" style="fill:currentColor"/></symbol>
+  </svg>
+
+  <!-- Title bar: echoes layout.rs top_bar. -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="wordmark" href="#top">Crossfade</a>
+      <span class="vsep" aria-hidden="true"></span>
+      <nav aria-label="Sections">
+        <ul class="segmented">
+          <li><a class="seg" href="#download">Download</a></li>
+          <li><a class="seg" href="#features">Features</a></li>
+          <li><a class="seg" href="#screens">Screens</a></li>
+          <li><a class="seg" href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="segmented platform-seg" role="group" aria-label="Show the download for">
+        <button type="button" class="seg" data-pick="mac" aria-pressed="false">macOS</button>
+        <button type="button" class="seg" data-pick="win" aria-pressed="false">Windows</button>
+      </div>
+      <div class="topbar-right">
+        <span class="status"><span class="dot" aria-hidden="true"></span><span><span class="sr-only">Version </span>v0.1.0</span></span>
+        <span class="hmeter" aria-hidden="true"><i style="--l:.64"></i><i style="--l:.6"></i></span>
+        <a class="icon-btn" href="#install" title="Install notes" aria-label="Install notes">
+          <svg class="ico" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false"><circle r="4.4"/><circle r="1.54"/><path d="M4.4 0H7.04M3.11 3.11L4.98 4.98M0 4.4V7.04M-3.11 3.11L-4.98 4.98M-4.4 0H-7.04M-3.11-3.11L-4.98-4.98M0-4.4V-7.04M3.11-3.11L4.98-4.98"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="window">
+
+    <!-- Hero: laid out like a deck (deck 1). -->
+    <section class="panel hero" id="download" aria-labelledby="hero-title" data-deck="1">
+      <div class="deck-head">
+        <div class="hero-id">
+          <span class="tag" aria-hidden="true">1</span>
+          <div>
+            <h1 id="hero-title">Crossfade</h1>
+            <p class="pitch">Independent DJ software for macOS and Windows. Two or four decks, live stems, timecode vinyl and controller mappings, and no subscription.</p>
+          </div>
+        </div>
+        <dl class="readouts" aria-label="At a glance">
+          <div><dt>Decks</dt><dd>2 / 4</dd></div>
+          <div><dt>Hot cues</dt><dd>8</dd></div>
+          <div><dt>Effects</dt><dd>28</dd></div>
+          <div><dt>Stems</dt><dd>4</dd></div>
+          <div><dt>Mappings</dt><dd>32</dd></div>
+        </dl>
+      </div>
+
+      <div class="well" aria-hidden="true">
+        <div class="lane" data-deck="1">
+          <svg class="wf" focusable="false"><use href="#wf-a"></use></svg>
+          <span class="cue-tab" style="left:63.5%;--c:var(--hot1)">1</span>
+          <span class="cue-tab" style="left:84%;--c:var(--hot4)">2</span>
+          <span class="tag tag-sm">1</span>
+          <span class="playhead"></span>
+        </div>
+        <div class="lane" data-deck="2">
+          <svg class="wf" focusable="false"><use href="#wf-b"></use></svg>
+          <span class="loop-region" style="left:43.75%;width:13.33%"></span>
+          <span class="cue-tab" style="left:25%;--c:var(--hot6)">1</span>
+          <span class="tag tag-sm">2</span>
+          <span class="playhead"></span>
+        </div>
+      </div>
+
+      <p class="detected" id="detected"><span class="dot" aria-hidden="true"></span><span id="detected-text">Available for macOS on Apple Silicon and for 64-bit Windows.</span></p>
+
+      <div class="transport">
+        <div class="dl-slot">
+          <a class="dl" id="dl-mac" data-platform="mac" data-file="Crossfade-0.1.0-macos-arm64.dmg" href="Crossfade-0.1.0-macos-arm64.dmg" download>
+            <svg class="ico" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false"><path d="M0-7.8V3.1M-4.7-1L0 3.6L4.7-1M-7.3 7.8H7.3"/></svg>
+            <span class="dl-text">
+              <span class="dl-label">Download for macOS</span>
+              <span class="dl-meta">Apple Silicon · .dmg · 11.0 MB</span>
+            </span>
+            <span class="dl-rec">Your system</span>
+          </a>
+          <p class="dl-file">Crossfade-0.1.0-macos-arm64.dmg · macOS 11 or later</p>
+        </div>
+        <div class="dl-slot">
+          <a class="dl" id="dl-win" data-platform="win" data-file="Crossfade-0.1.0-windows-x64.zip" href="Crossfade-0.1.0-windows-x64.zip" download>
+            <svg class="ico" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false"><path d="M0-7.8V3.1M-4.7-1L0 3.6L4.7-1M-7.3 7.8H7.3"/></svg>
+            <span class="dl-text">
+              <span class="dl-label">Download for Windows</span>
+              <span class="dl-meta">64-bit · .zip · 13.0 MB</span>
+            </span>
+            <span class="dl-rec">Your system</span>
+          </a>
+          <p class="dl-file">Crossfade-0.1.0-windows-x64.zip · no installer</p>
+        </div>
+      </div>
+
+      <p class="hero-foot">Version 0.1.0. The Mac app isn't notarized and the Windows app isn't code-signed yet, so the first launch takes an extra click: see the <a href="#install">install notes</a>.</p>
+    </section>
+
+    <div class="duo">
+      <section class="panel note" aria-labelledby="note-title">
+        <h2 class="panel-cap" id="note-title"><span class="tag tag-sm" data-deck="2" aria-hidden="true">2</span>A note from the developer</h2>
+        <blockquote>
+          <p>I wrote Crossfade because I hate paying every month just to open my own DJ software.</p>
+          <p>It's an independent, non-corporate alternative to the big two DJ platforms. Download it and it's yours to play. No subscription.</p>
+        </blockquote>
+        <p class="sig">The Crossfade developer</p>
+      </section>
+
+      <section class="panel early" aria-labelledby="early-title">
+        <h2 class="panel-cap" id="early-title"><span class="dot warn" aria-hidden="true"></span>Early release</h2>
+        <p>Version 0.1.0 has been run on macOS (Apple Silicon) with the built-in audio device and real music files.</p>
+        <p>It has not yet been used with a DJ controller, a multichannel audio interface or turntables, so the controller mappings and timecode support are untested on real hardware. Try it at home before you rely on it at a gig.</p>
+      </section>
+    </div>
+
+    <!-- Features -->
+    <section id="features" aria-labelledby="features-title">
+      <div class="sec-head">
+        <span class="tag" data-deck="2" aria-hidden="true">2</span>
+        <h2 id="features-title">Features</h2>
+        <p>Everything here is in version 0.1.0.</p>
+      </div>
+
+      <div class="features">
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">View</p>
+          <h3>Four ways to lay out the screen</h3>
+          <p>Horizontal, with waveforms across the top and decks either side of the mixer. Vertical, with waveforms running down the middle. Four decks. Or a large library with the decks shrunk to a strip.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="segmented"><span class="seg is-lit">Horizontal</span><span class="seg">Vertical</span><span class="seg">4 decks</span><span class="seg">Library</span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">Decks</p>
+          <h3>Two or four decks</h3>
+          <p>CDJ-style or simple cue, a tempo fader of ±8, 10, 16 or 50 %, key lock, and tempo and beat-phase sync to a master deck. Slip, reverse, censor, beat jump and pitch bend.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="big cue">CUE</span>
+            <span class="big lit-go"><svg class="ico" viewBox="-11 -11 22 22" focusable="false"><path d="M-4.84-6.6L6.6 0L-4.84 6.6Z"/></svg></span>
+            <span class="big lit-deck">SYNC</span>
+            <span class="big">KEY</span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">Performance</p>
+          <h3>Hot cues and loops</h3>
+          <p>Eight coloured, labelled hot cues per track. Auto loops from 1/32 to 32 beats, manual loops, loop roll and eight saved loops.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="pads">
+              <span class="pad" style="--c:var(--hot1)">1</span><span class="pad" style="--c:var(--hot2)">2</span><span class="pad" style="--c:var(--hot3)">3</span><span class="pad" style="--c:var(--hot4)">4</span>
+              <span class="pad" style="--c:var(--hot5)">5</span><span class="pad" style="--c:var(--hot6)">6</span><span class="pad" style="--c:var(--hot7)">7</span><span class="pad" style="--c:var(--hot8)">8</span>
+            </span>
+            <span class="segmented"><span class="seg">In</span><span class="seg">Out</span><span class="seg lit-loop">Reloop</span></span>
+            <span class="segmented"><span class="seg"><svg class="ico" width="14" height="14" viewBox="-10 -10 20 20" focusable="false"><path d="M2.8-5.6L-2.8 0L2.8 5.6"/></svg></span><span class="seg mono lit-loop">4</span><span class="seg"><svg class="ico" width="14" height="14" viewBox="-10 -10 20 20" focusable="false"><path d="M-2.8-5.6L2.8 0L-2.8 5.6"/></svg></span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">Pads</p>
+          <h3>Slicer and sampler</h3>
+          <p>A slicer on each deck's pads: hold a pad to loop one beat of the current eight, release to carry on in time. Four banks of eight sample slots, played once, while held, on/off or repeating.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="pads slicer">
+              <span class="pad plain">1</span><span class="pad plain">2</span><span class="pad plain lit-deck">3</span><span class="pad plain">4</span><span class="pad plain">5</span><span class="pad plain">6</span><span class="pad plain">7</span><span class="pad plain">8</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">Stems</p>
+          <h3>Live stem separation</h3>
+          <p>Every loaded track is split in the background into vocals, melody, bass and drums: about a second for a six-minute track on Apple Silicon. Acapella and instrumental at one touch, with 12 ms fades so nothing clicks.</p>
+          <p class="caption">Signal processing on your computer, not a neural network.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="segmented"><span class="seg">Vocals</span><span class="seg is-lit">Melody</span><span class="seg is-lit">Bass</span><span class="seg is-lit">Drums</span></span>
+            <span class="segmented"><span class="seg">Acapella</span><span class="seg lit-cue">Instr.</span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="1">
+          <p class="cap">Mixer</p>
+          <h3>A full mixer</h3>
+          <p>Trim, 3-band isolator EQ with full kill, filter, fader and crossfader curves, headphone cue with split cue, master and booth outputs and a true-peak limiter. Mix in software or on an external mixer, with mic talkover.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="knob" style="--v:.5;--o:.5"><span class="dial"><i></i></span><span>Trim</span></span>
+            <span class="knob" style="--v:.62;--o:.5"><span class="dial"><i></i></span><span>High</span></span>
+            <span class="knob" style="--v:.5;--o:.5"><span class="dial"><i></i></span><span>Mid</span></span>
+            <span class="knob" style="--v:.2;--o:.5"><span class="dial"><i></i></span><span>Low</span></span>
+            <span class="knob" style="--v:.74;--o:.5"><span class="dial"><i></i></span><span>Filter</span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="2">
+          <p class="cap">Effects</p>
+          <h3>28 effects in two units</h3>
+          <p>Echo, reverb, flanger, phaser, gate, tape echo, wah and 21 more, beat-synced or tapped and assignable to any deck. Run one effect with all its controls, or chain three with a depth knob each.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="segmented"><span class="seg mono lit-deck" data-deck="1">1</span><span class="seg mono">2</span></span>
+            <span class="knob" style="--v:.7"><span class="dial"><i></i></span><span>Echo</span></span>
+            <span class="knob" style="--v:.35"><span class="dial"><i></i></span><span>Reverb</span></span>
+            <span class="knob" style="--v:0"><span class="dial"><i></i></span><span>Flanger</span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="2">
+          <p class="cap">Controllers</p>
+          <h3>32 controller mappings</h3>
+          <p>Pioneer DJ, Hercules, Denon DJ, Allen &amp; Heath and Reloop, each written from the manufacturer's own MIDI document. A setup wizard, MIDI learn and a mapping editor cover anything else, and several devices can be used at once.</p>
+          <p class="caption">None of the mappings has been tested on the hardware yet.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="chip">Pioneer DJ</span><span class="chip">Hercules</span><span class="chip">Denon DJ</span><span class="chip">Allen &amp; Heath</span><span class="chip">Reloop</span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="2">
+          <p class="cap">Timecode</p>
+          <h3>DVS with timecode vinyl and CDs</h3>
+          <p>Relative, absolute and thru modes with a signal scope. Reads Serato CV02 and CV02.5, Traktor Scratch MK1, MixVibes and rekordbox timecode.</p>
+          <p class="caption">Not yet tested with real turntables.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="segmented"><span class="seg is-lit">Relative</span><span class="seg">Absolute</span><span class="seg">Thru</span></span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="3">
+          <p class="cap">Sync</p>
+          <h3>Ableton Link</h3>
+          <p>Share tempo and beat with other software on your network. Crossfade has its own independent implementation of the Link protocol.</p>
+          <p class="caption">Tested between Crossfade peers, not yet against Ableton Live.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="btn on">LINK 1</span>
+            <span class="chip mono">124.00 BPM</span>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="3">
+          <p class="cap">Library</p>
+          <h3>A library that leaves your files alone</h3>
+          <p>Folder scanning with change watching, crates, smart crates, ratings, colours and play history. BPM, key (standard, Camelot or Open Key) and 3-band waveforms are analysed in the background. Audio files are never modified.</p>
+          <div class="ui" aria-hidden="true">
+            <div class="mini-table">
+              <div class="th"><span>Title</span><span class="mono">BPM</span><span class="mono">Key</span></div>
+              <div><b style="width:72%"></b><span class="mono">124.00</span><span class="mono">8A</span></div>
+              <div class="sel"><b style="width:58%"></b><span class="mono">126.00</span><span class="mono">9A</span></div>
+              <div><b style="width:80%"></b><span class="mono">122.50</span><span class="mono">4B</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel card" data-deck="3">
+          <p class="cap">Record</p>
+          <h3>Record your set</h3>
+          <p>Record the master output to a 24-bit WAV or FLAC file.</p>
+          <div class="ui" aria-hidden="true">
+            <span class="rec">Rec</span>
+            <span class="xfader" style="--v:.5"><i></i></span>
+          </div>
+        </article>
+
+        <article class="panel card wide" data-deck="4">
+          <p class="cap">Import</p>
+          <h3>Bring your library with you</h3>
+          <p>Import tracks, crates and playlists, hot cues, memory cues, loops, beatgrids, keys, ratings, colours and history. Preview first, then import in one step after Crossfade backs up its own database. It's read-only: the other app's library and your audio files are never changed. Find it in Settings → Library.</p>
+          <div class="ui">
+            <ul class="sources" aria-label="Import sources">
+              <li><strong>Serato DJ</strong><span>database, crates, history</span><span class="chip">read-only</span></li>
+              <li><strong>rekordbox</strong><span>XML and USB/SD export</span><span class="chip">read-only</span></li>
+              <li><strong>VirtualDJ</strong><span>database and lists</span><span class="chip">read-only</span></li>
+              <li><strong>Apple Music</strong><span>and iTunes library XML</span><span class="chip">read-only</span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Screens -->
+    <section id="screens" aria-labelledby="screens-title">
+      <div class="sec-head">
+        <span class="tag" data-deck="3" aria-hidden="true">3</span>
+        <h2 id="screens-title">Screens</h2>
+        <p>One window, four layouts, switched from the title bar.</p>
+      </div>
+
+      <div class="shots">
+        <!-- Promo video: shown only once assets/promo.mp4 is found (site.js). -->
+        <div class="panel promo" id="promo">
+          <video controls playsinline preload="metadata" poster="assets/promo-poster.jpg" aria-label="Crossfade promo video">
+            <source src="assets/promo.mp4" type="video/mp4">
+            Your browser can't play this video.
+          </video>
+        </div>
+
+        <div class="tabs-row">
+          <div class="segmented" role="tablist" aria-label="Screenshots">
+            <button type="button" class="seg" role="tab" id="tab-horizontal" aria-controls="shot-horizontal" aria-selected="true">Horizontal</button>
+            <button type="button" class="seg" role="tab" id="tab-vertical" aria-controls="shot-vertical" aria-selected="false" tabindex="-1">Vertical</button>
+            <button type="button" class="seg" role="tab" id="tab-four" aria-controls="shot-four" aria-selected="false" tabindex="-1">4 decks</button>
+            <button type="button" class="seg" role="tab" id="tab-library" aria-controls="shot-library" aria-selected="false" tabindex="-1">Library</button>
+            <button type="button" class="seg" role="tab" id="tab-import" aria-controls="shot-import" aria-selected="false" tabindex="-1">Import</button>
+          </div>
+        </div>
+
+        <!-- Screenshots: 16:9 JPEGs in assets/screens/. Until a file exists its
+             image hides itself and the CSS mock-up underneath shows instead. -->
+        <figure class="panel shot" id="shot-horizontal">
+          <div class="frame">
+            <div class="mock horizontal" aria-hidden="true">
+              <div class="m-bar" style="--l0:0%;--l1:25%"><b></b><i></i><i></i><u></u><s></s></div>
+              <div class="m-body">
+                <div class="mw" style="grid-template-rows:1fr 1fr"><span data-deck="1"><svg focusable="false"><use href="#wf-a"></use></svg></span><span data-deck="2"><svg focusable="false"><use href="#wf-b"></use></svg></span></div>
+                <div class="decks">
+                  <div class="mp md" data-deck="1"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i><i class="p"></i><i class="k"></i><i class="r"></i></div>
+                  <div class="mp mx"></div>
+                  <div class="mp md" data-deck="2"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i><i class="p"></i><i class="k"></i><i class="r"></i></div>
+                </div>
+                <div class="mp ml"><i class="s"></i><i class="tb"></i></div>
+              </div>
+            </div>
+            <span class="soon" aria-hidden="true">Screenshot coming soon</span>
+            <img src="assets/screens/horizontal.jpg" width="1920" height="1080" alt="Crossfade in the horizontal layout: waveforms across the top, decks either side of the mixer, library below." onerror="this.hidden=true">
+          </div>
+          <figcaption><strong>Horizontal</strong><span>Waveforms across the top, decks either side of the mixer.</span></figcaption>
+        </figure>
+
+        <figure class="panel shot" id="shot-vertical">
+          <div class="frame">
+            <div class="mock vertical" aria-hidden="true">
+              <div class="m-bar" style="--l0:25%;--l1:50%"><b></b><i></i><i></i><u></u><s></s></div>
+              <div class="m-body">
+                <div class="decks">
+                  <div class="mp md" data-deck="1"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i><i class="p"></i><i class="k"></i><i class="r"></i></div>
+                  <div class="mp mx ch"></div>
+                  <div class="mw v"><span data-deck="1"><svg focusable="false"><use href="#wf-a"></use></svg></span><span data-deck="2"><svg focusable="false"><use href="#wf-b"></use></svg></span></div>
+                  <div class="mp mx ch"></div>
+                  <div class="mp md" data-deck="2"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i><i class="p"></i><i class="k"></i><i class="r"></i></div>
+                </div>
+                <div class="mp ml"><i class="s"></i><i class="tb"></i></div>
+              </div>
+            </div>
+            <span class="soon" aria-hidden="true">Screenshot coming soon</span>
+            <img src="assets/screens/vertical.jpg" width="1920" height="1080" loading="lazy" alt="Crossfade in the vertical layout: waveforms running down the middle, between the channel faders." onerror="this.hidden=true">
+          </div>
+          <figcaption><strong>Vertical</strong><span>Waveforms running down the middle, between the channel faders.</span></figcaption>
+        </figure>
+
+        <figure class="panel shot" id="shot-four">
+          <div class="frame">
+            <div class="mock four" aria-hidden="true">
+              <div class="m-bar" style="--l0:50%;--l1:75%"><b></b><i></i><i></i><u></u><s></s></div>
+              <div class="m-body">
+                <div class="mw" style="grid-template-rows:repeat(4,1fr)"><span data-deck="1"><svg focusable="false"><use href="#wf-a"></use></svg></span><span data-deck="2"><svg focusable="false"><use href="#wf-b"></use></svg></span><span data-deck="3"><svg focusable="false"><use href="#wf-b"></use></svg></span><span data-deck="4"><svg focusable="false"><use href="#wf-a"></use></svg></span></div>
+                <div class="decks">
+                  <div class="mp md compact" data-deck="1"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i><i class="r"></i></div>
+                  <div class="mp mx"></div>
+                  <div class="mp md compact" data-deck="2"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i><i class="r"></i></div>
+                  <div class="mp md compact" data-deck="3"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i><i class="r"></i></div>
+                  <div class="mp md compact" data-deck="4"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i><i class="r"></i></div>
+                </div>
+                <div class="mp ml"><i class="s"></i><i class="tb"></i></div>
+              </div>
+            </div>
+            <span class="soon" aria-hidden="true">Screenshot coming soon</span>
+            <img src="assets/screens/four-decks.jpg" width="1920" height="1080" loading="lazy" alt="Crossfade with four decks around the mixer, four waveforms across the top." onerror="this.hidden=true">
+          </div>
+          <figcaption><strong>4 decks</strong><span>Four decks instead of two, each with its own waveform.</span></figcaption>
+        </figure>
+
+        <figure class="panel shot" id="shot-library">
+          <div class="frame">
+            <div class="mock library" aria-hidden="true">
+              <div class="m-bar" style="--l0:75%;--l1:100%"><b></b><i></i><i></i><u></u><s></s></div>
+              <div class="m-body">
+                <div class="decks">
+                  <div class="mp md compact" data-deck="1"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i></div>
+                  <div class="mp md compact" data-deck="2"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i></div>
+                </div>
+                <div class="mp ml"><i class="s"></i><i class="tb"></i></div>
+              </div>
+            </div>
+            <span class="soon" aria-hidden="true">Screenshot coming soon</span>
+            <img src="assets/screens/library.jpg" width="1920" height="1080" loading="lazy" alt="Crossfade's library view: crates in the sidebar and a large track list, with the decks shrunk to a strip." onerror="this.hidden=true">
+          </div>
+          <figcaption><strong>Library</strong><span>A large library, with the decks shrunk to a strip.</span></figcaption>
+        </figure>
+
+        <figure class="panel shot" id="shot-import">
+          <div class="frame">
+            <div class="mock library import" aria-hidden="true">
+              <div class="m-bar" style="--l0:75%;--l1:100%"><b></b><i></i><i></i><u></u><s></s></div>
+              <div class="m-body">
+                <div class="decks">
+                  <div class="mp md compact" data-deck="1"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-a"></use></svg></i></div>
+                  <div class="mp md compact" data-deck="2"><i class="t"></i><i class="n"></i><i class="bpm"></i><i class="o"><svg focusable="false"><use href="#wf-b"></use></svg></i></div>
+                </div>
+                <div class="mp ml"><i class="s"></i><i class="tb"></i></div>
+              </div>
+              <div class="mi"></div>
+            </div>
+            <span class="soon" aria-hidden="true">Screenshot coming soon</span>
+            <img src="assets/screens/import.jpg" width="1920" height="1080" loading="lazy" alt="Crossfade's library import window, previewing what will be imported from another DJ library." onerror="this.hidden=true">
+          </div>
+          <figcaption><strong>Import</strong><span>Preview what will come across from your other library, then import it.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" aria-labelledby="install-title">
+      <div class="sec-head">
+        <span class="tag" data-deck="4" aria-hidden="true">4</span>
+        <h2 id="install-title">Install</h2>
+        <p>The Mac app isn't notarized and the Windows app isn't code-signed yet, so your system will ask once before the first launch.</p>
+      </div>
+
+      <div class="install">
+        <section class="panel" data-platform="mac" aria-labelledby="mac-title">
+          <div class="os-head">
+            <h3 id="mac-title">macOS</h3>
+            <span class="chip">Apple Silicon</span><span class="chip">macOS 11 or later</span>
+            <span class="chip yours">Your system</span>
+          </div>
+          <ol class="steps">
+            <li>Open <code>Crossfade-0.1.0-macos-arm64.dmg</code> and drag <strong>Crossfade</strong> into your Applications folder.</li>
+            <li>Crossfade is ad-hoc signed, not notarized by Apple, so macOS stops the first launch. <strong>Right-click</strong> (or Control-click) Crossfade in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
+            <li>No Open button? Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the message about Crossfade and click <strong>Open Anyway</strong>. Recent versions of macOS only offer this way.</li>
+            <li>If macOS asks for microphone access, allow it: Crossfade needs it for timecode vinyl, a microphone or line inputs.</li>
+          </ol>
+          <p class="os-note">This download is for Apple Silicon Macs only (M1 and later); it won't run on an Intel Mac.</p>
+        </section>
+
+        <section class="panel" data-platform="win" aria-labelledby="win-title">
+          <div class="os-head">
+            <h3 id="win-title">Windows</h3>
+            <span class="chip">64-bit (x64)</span><span class="chip">No installer</span>
+            <span class="chip yours">Your system</span>
+          </div>
+          <ol class="steps">
+            <li>Right-click <code>Crossfade-0.1.0-windows-x64.zip</code> and choose <strong>Extract All</strong>.</li>
+            <li>Open the extracted <code>Crossfade-0.1.0-windows-x64</code> folder and run <strong>crossfade.exe</strong>. There's nothing to install.</li>
+            <li>If SmartScreen says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the app isn't code-signed yet.</li>
+            <li>The folder also holds <code>crossfade-import.exe</code> (the command-line library importer), the controller mappings and the documentation.</li>
+          </ol>
+          <p class="os-note">Audio goes through Windows' WASAPI; ASIO isn't included in this build.</p>
+        </section>
+      </div>
+
+      <p class="panel tip">To keep settings and the library somewhere other than your user folder (for a portable setup, say), set the <code>CROSSFADE_HOME</code> environment variable to that folder before starting Crossfade.</p>
+    </section>
+  </main>
+
+  <!-- Status bar -->
+  <footer class="statusbar">
+    <div class="statusbar-row">
+      <span class="wordmark">Crossfade</span>
+      <span class="mono">0.1.0</span>
+      <span>Licensed MIT OR Apache-2.0</span>
+      <a data-repo-link href="#" hidden>All releases on GitHub</a>
+      <p class="legal">Crossfade is an original project, not affiliated with any commercial DJ product. Serato, rekordbox, Traktor, VirtualDJ, MixVibes, Apple Music, iTunes, Ableton Link and the controller brands named here are trademarks of their owners.</p>
+    </div>
+  </footer>
+</body>
+</html>
