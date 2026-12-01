@@ -53,6 +53,7 @@
           <li><a class="seg" href="#features">Features</a></li>
           <li><a class="seg" href="#screens">Screens</a></li>
           <li><a class="seg" href="#install">Install</a></li>
+          <li><a class="seg" href="#report">Report a bug</a></li>
         </ul>
       </nav>
       <div class="segmented platform-seg" role="group" aria-label="Show the download for">
@@ -490,6 +491,105 @@
       </div>
 
       <p class="panel tip">To keep settings and the library somewhere other than your user folder (for a portable setup, say), set the <code>CROSSFADE_HOME</code> environment variable to that folder before starting Crossfade.</p>
+    </section>
+
+    <!-- Report a bug: opens a pre-filled bug report (issue form
+         .github/ISSUE_TEMPLATE/bug_report.yml) on GitHub. Without JavaScript the
+         form submits the same fields as a plain GET to the same address. -->
+    <section id="report" aria-labelledby="report-title">
+      <div class="sec-head">
+        <span class="tag tag-cue" aria-hidden="true">5</span>
+        <h2 id="report-title">Report a bug</h2>
+        <p>Something not working? Fill this in and it opens as a bug report on GitHub, ready to submit.</p>
+      </div>
+
+      <form class="panel report" id="report-form" action="https://github.com/TeamBrainStorm/crossfade/issues/new" method="get" target="_blank" data-version="0.1.0">
+        <input type="hidden" name="template" value="bug_report.yml">
+        <input type="hidden" name="version" value="0.1.0">
+
+        <div class="field field-wide">
+          <label for="bug-title">Issue name</label>
+          <input id="bug-title" name="title" type="text" required maxlength="120" autocomplete="off" placeholder="e.g. Jog wheel scratches too fast on deck 2" aria-describedby="bug-title-error">
+          <p class="field-error" id="bug-title-error" hidden>Give the issue a short name.</p>
+        </div>
+
+        <div class="field">
+          <label for="bug-controller">DJ controller</label>
+          <input id="bug-controller" name="controller" type="text" list="bug-controllers" required maxlength="100" autocomplete="off" placeholder="e.g. Pioneer DJ DDJ-FLX4" aria-describedby="bug-controller-hint bug-controller-error">
+          <datalist id="bug-controllers">
+            <option value="None (keyboard and mouse)"></option>
+            <option value="Allen &amp; Heath Xone:96"></option>
+            <option value="Allen &amp; Heath Xone:K1"></option>
+            <option value="Allen &amp; Heath Xone:K2"></option>
+            <option value="Allen &amp; Heath Xone:K3"></option>
+            <option value="Allen &amp; Heath Xone:PX5"></option>
+            <option value="Denon DJ MC4000"></option>
+            <option value="Denon DJ MC6000MK2"></option>
+            <option value="Denon DJ MCX8000"></option>
+            <option value="Hercules DJControl Compact"></option>
+            <option value="Hercules DJControl Inpulse 200"></option>
+            <option value="Hercules DJControl Inpulse 300"></option>
+            <option value="Hercules DJControl Inpulse 500"></option>
+            <option value="Hercules DJControl Starlight"></option>
+            <option value="Pioneer DJ DDJ-1000"></option>
+            <option value="Pioneer DJ DDJ-200"></option>
+            <option value="Pioneer DJ DDJ-400"></option>
+            <option value="Pioneer DJ DDJ-800"></option>
+            <option value="Pioneer DJ DDJ-FLX10"></option>
+            <option value="Pioneer DJ DDJ-FLX4"></option>
+            <option value="Pioneer DJ DDJ-FLX6"></option>
+            <option value="Pioneer DJ DDJ-GRV6"></option>
+            <option value="Pioneer DJ DDJ-REV1"></option>
+            <option value="Pioneer DJ DDJ-REV5"></option>
+            <option value="Pioneer DJ DDJ-REV7"></option>
+            <option value="Pioneer DJ DDJ-SB2"></option>
+            <option value="Pioneer DJ DDJ-SB3"></option>
+            <option value="Pioneer DJ DDJ-SX3"></option>
+            <option value="Pioneer DJ DJM-250MK2"></option>
+            <option value="Pioneer DJ DJM-450"></option>
+            <option value="Pioneer DJ DJM-750MK2"></option>
+            <option value="Reloop Beatmix 4"></option>
+            <option value="Reloop Mixon 4"></option>
+          </datalist>
+          <p class="field-hint" id="bug-controller-hint">Pick one from the list or type any model. Choose “None” if you weren't using a controller.</p>
+          <p class="field-error" id="bug-controller-error" hidden>Name the controller, or choose “None”.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="bug-os-label">Operating system</span>
+          <div class="os-row">
+            <div class="segmented" role="radiogroup" aria-labelledby="bug-os-label">
+              <label class="seg seg-radio"><input type="radio" name="os" value="macOS" checked>macOS</label>
+              <label class="seg seg-radio"><input type="radio" name="os" value="Windows">Windows</label>
+            </div>
+            <input id="bug-os-version" type="text" maxlength="40" autocomplete="off" placeholder="Version, e.g. 15.1" aria-label="Operating system version (optional)">
+          </div>
+          <p class="field-hint">Crossfade version 0.1.0 is added for you.</p>
+        </div>
+
+        <div class="field field-wide">
+          <label for="bug-what">What happened?</label>
+          <textarea id="bug-what" name="what-happened" required rows="5" maxlength="3000" placeholder="What went wrong, and what did you expect to happen instead?" aria-describedby="bug-what-error"></textarea>
+          <p class="field-error" id="bug-what-error" hidden>Describe what went wrong.</p>
+        </div>
+
+        <div class="field field-wide">
+          <label for="bug-steps">Steps to reproduce <span class="optional">optional</span></label>
+          <textarea id="bug-steps" name="steps" rows="4" maxlength="2000" placeholder="1. Load a track on deck 1&#10;2. Press play&#10;3. ..."></textarea>
+        </div>
+
+        <div class="report-foot field-wide">
+          <p class="report-note">This opens <strong>github.com</strong> in a new tab with your report filled in. Sign in with a free GitHub account and create the issue to send it. Reports are public, so leave out personal details. You can attach screenshots there too.</p>
+          <div class="report-actions">
+            <a class="btn" href="https://github.com/TeamBrainStorm/crossfade/issues?q=is%3Aissue+label%3Abug" target="_blank" rel="noopener">See existing reports</a>
+            <button type="submit" class="submit">
+              <span>Open bug report on GitHub</span>
+              <svg class="ico" width="16" height="16" viewBox="0 0 16 16" focusable="false" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+            </button>
+          </div>
+          <p class="report-status" id="bug-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
   </main>
 

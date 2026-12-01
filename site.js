@@ -160,4 +160,93 @@
       if (section) observer.observe(section);
     });
   }
+  /* 6. Bug report: open the pre-filled issue form on GitHub. Without
+   * JavaScript the form still submits the same fields as a GET. */
+  var form = doc.getElementById("report-form");
+  if (form) {
+    form.noValidate = true;
+    var status = doc.getElementById("bug-status");
+    var osVersion = doc.getElementById("bug-os-version");
+    var radios = Array.prototype.slice.call(form.querySelectorAll('input[name="os"]'));
+    var syncRadios = function () {
+      radios.forEach(function (r) { r.parentNode.classList.toggle("is-checked", r.checked); });
+    };
+    radios.forEach(function (r) { r.addEventListener("change", syncRadios); });
+    if (detect() === "win" && radios[1]) radios[1].checked = true;
+    syncRadios();
+
+    var value = function (id) { return doc.getElementById(id).value.trim(); };
+    var required = [
+      ["bug-title", "bug-title-error"],
+      ["bug-controller", "bug-controller-error"],
+      ["bug-what", "bug-what-error"]
+    ];
+    var mark = function (pair, ok) {
+      doc.getElementById(pair[0]).setAttribute("aria-invalid", ok ? "false" : "true");
+      doc.getElementById(pair[1]).hidden = ok;
+    };
+    required.forEach(function (pair) {
+      doc.getElementById(pair[0]).addEventListener("input", function () {
+        if (this.getAttribute("aria-invalid") === "true" && this.value.trim()) mark(pair, true);
+      });
+    });
+    var say = function (text, isError, link) {
+      status.className = "report-status" + (isError ? " is-error" : "");
+      status.textContent = text;
+      if (link) {
+        status.appendChild(doc.createTextNode(" "));
+        var a = doc.createElement("a");
+        a.href = link;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Open it here.";
+        status.appendChild(a);
+      }
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      say("", false);
+      var first = null;
+      required.forEach(function (pair) {
+        var ok = value(pair[0]) !== "";
+        mark(pair, ok);
+        if (!ok && !first) first = doc.getElementById(pair[0]);
+      });
+      if (first) {
+        first.focus();
+        return;
+      }
+      var checked = radios.filter(function (r) { return r.checked; })[0];
+      var os = checked ? checked.value : "";
+      var osv = osVersion ? osVersion.value.trim() : "";
+      var params = [
+        ["template", "bug_report.yml"],
+        ["title", "[Bug] " + value("bug-title")],
+        ["controller", value("bug-controller")],
+        ["os", osv ? os + " " + osv : os],
+        ["version", form.getAttribute("data-version") || ""],
+        ["what-happened", value("bug-what")],
+        ["steps", value("bug-steps")]
+      ];
+      var query = params
+        .filter(function (p) { return p[1] !== ""; })
+        .map(function (p) { return encodeURIComponent(p[0]) + "=" + encodeURIComponent(p[1]); })
+        .join("&");
+      var url = form.getAttribute("action") + "?" + query;
+      // GitHub answers "414 URI Too Long" past its limit; stay well under it.
+      if (url.length > 7000) {
+        say("This report is too long to send as a link. Shorten the description here and add the rest on GitHub.", true);
+        return;
+      }
+      var a = doc.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      doc.body.appendChild(a);
+      a.click();
+      doc.body.removeChild(a);
+      say("Your report opened on GitHub in a new tab. Check it there and create the issue to send it. Nothing opened?", false, url);
+    });
+  }
 })();

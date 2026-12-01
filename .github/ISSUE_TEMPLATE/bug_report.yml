@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Crossfade doesn't work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Reports are public, so please leave out passwords and other personal details.
+  - type: input
+    id: controller
+    attributes:
+      label: DJ controller
+      description: The controller you were using, for example "Pioneer DJ DDJ-FLX4". Write "None" if you weren't using one.
+      placeholder: Pioneer DJ DDJ-FLX4
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: For example "macOS 15.1" or "Windows 11".
+      placeholder: macOS 15.1
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Crossfade version
+      value: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we make it happen again?
+      placeholder: |
+        1. Load a track on deck 1
+        2. Press play
+        3. ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
+      description: Optional. Drag screenshots or a log file into this box.

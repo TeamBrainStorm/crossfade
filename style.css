@@ -1310,3 +1310,99 @@ html:not(.js) .tabs-row { display: none; }
   color: var(--text3);
   font-size: 11.5px;
 }
+
+/* ---------- Report a bug ------------------------------------------- */
+/* Text fields look like egui's TextEdit: well fill, hairline, cue focus. */
+
+.tag-cue { background: var(--cue); color: var(--on-cue); }
+
+.report {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+@media (max-width: 760px) {
+  .report { grid-template-columns: 1fr; }
+}
+.field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
+.field > label,
+.field-label { color: var(--text2); font-size: 13px; font-weight: 500; }
+.optional { margin-left: 6px; color: var(--text3); font-size: 12px; font-weight: 400; }
+.report input[type="text"],
+.report textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: 400 14px/1.45 var(--font-ui);
+}
+.report textarea { min-height: 100px; resize: vertical; }
+.report ::placeholder { color: var(--text3); opacity: 1; }
+.report input[type="text"]:hover,
+.report textarea:hover { box-shadow: inset 0 0 0 1px var(--track); }
+.report input[type="text"]:focus-visible,
+.report textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.report [aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger-text); }
+.field-hint { color: var(--text3); font-size: 12.5px; }
+.field-error { color: var(--danger-text); font-size: 12.5px; }
+
+.os-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.os-row input[type="text"] { flex: 1 1 140px; width: auto; }
+.seg-radio { position: relative; min-height: 28px; padding: 2px 12px; font-size: 13px; }
+.seg-radio input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.seg-radio.is-checked,
+.seg-radio:has(input:checked) { background: var(--deck1-fill); color: var(--deck1-on); }
+.seg-radio:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.report-foot {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.report-note { color: var(--text2); font-size: 13.5px; }
+.report-note strong { color: var(--text); font-weight: 600; }
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.report-actions .btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.report-actions .btn:hover { background: var(--ctl-hover); color: var(--text); }
+.submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--deck1-fill);
+  color: var(--deck1-on);
+  font: 600 13.5px/1 var(--font-ui);
+  cursor: pointer;
+}
+.submit:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.report-status { color: var(--text2); font-size: 13px; }
+.report-status:empty { display: none; }
+.report-status.is-error { color: var(--danger-text); }
+@media (max-width: 480px) {
+  .report-actions { justify-content: stretch; }
+  .report-actions > * { flex: 1 1 100%; justify-content: center; }
+}
