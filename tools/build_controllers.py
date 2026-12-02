@@ -17,9 +17,9 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = "0.1.0"
+RELEASE = "0.2.0"
 
-# Mapping files in the 0.1.0 download.
+# Mapping files already in 0.1.0; every other file is new in RELEASE.
 IN_RELEASE = {
     "allen-heath-xone-96.toml", "allen-heath-xone-k1.toml", "allen-heath-xone-k2.toml",
     "allen-heath-xone-k3.toml", "allen-heath-xone-px5.toml", "denon-mc4000.toml",
@@ -34,7 +34,7 @@ IN_RELEASE = {
     "pioneer-djm-450.toml", "pioneer-djm-750mk2.toml", "reloop-beatmix-4.toml",
     "reloop-mixon-4.toml",
 }
-# In 0.1.0 and improved since.
+# In 0.1.0 and improved in RELEASE.
 IMPROVED = {
     "pioneer-ddj-800.toml": "Updated to Pioneer's newer MIDI list (4-channel FX select, tempo display).",
     "pioneer-ddj-rev7.toml": "Updated to Pioneer's newer MIDI list (STEMS buttons).",
@@ -209,14 +209,14 @@ def row(d):
     k = kind_of(d)
     file = d["file"]
     if file in IMPROVED:
-        avail = f'<span class="chip st-rel">In {RELEASE}</span> <span class="chip st-next">Improved next</span>'
-        avail_key = "release"
+        avail = f'<span class="chip st-old">Since 0.1.0</span> <span class="chip st-new">Improved in {RELEASE}</span>'
+        avail_key = "new"
     elif file in IN_RELEASE:
-        avail = f'<span class="chip st-rel">In {RELEASE}</span>'
-        avail_key = "release"
+        avail = '<span class="chip st-old">Since 0.1.0</span>'
+        avail_key = "old"
     else:
-        avail = '<span class="chip st-next">Next release</span>'
-        avail_key = "next"
+        avail = f'<span class="chip st-new">New in {RELEASE}</span>'
+        avail_key = "new"
     url = first_url(d["source"])
     if d["tier"] == "community":
         src_label = "Published capture"
@@ -309,7 +309,7 @@ def build():
         sections="".join(sections), unsupported=unsupported,
     )
     (ROOT / "controllers.html").write_text(page)
-    print(f"controllers.html: {total} mappings ({in_rel} in {RELEASE}, {new} next release)")
+    print(f"controllers.html: {total} mappings ({new} new in {RELEASE}, {in_rel} since 0.1.0)")
 
 
 def natural(s):
@@ -372,13 +372,13 @@ TEMPLATE = """<!doctype html>
           <div><dt>Mapped</dt><dd>{total}</dd></div>
           <div><dt>Pioneer / AlphaTheta</dt><dd>{pioneer}</dd></div>
           <div><dt>Rane</dt><dd>{rane}</dd></div>
-          <div><dt>In {release}</dt><dd>{in_rel}</dd></div>
+          <div><dt>New in {release}</dt><dd>{new}</dd></div>
         </dl>
       </div>
 
       <div class="status-key">
-        <div class="key-item"><span class="chip st-rel">In {release}</span><p>In the version you can download now.</p></div>
-        <div class="key-item"><span class="chip st-next">Next release</span><p>Finished and passing the app's automated tests, but not in a download yet. {new_pr} mappings, mostly Pioneer DJ, AlphaTheta and Rane.</p></div>
+        <div class="key-item"><span class="chip st-new">New in {release}</span><p>Added in the current version: {new} mappings, mostly Pioneer DJ, AlphaTheta and Rane. Every mapping on this page is in the {release} download.</p></div>
+        <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
         <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list or manual. The chip links to the document.</p></div>
         <div class="key-item"><span class="chip st-comm">Published capture</span><p>The manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit.</p></div>
       </div>
@@ -398,7 +398,7 @@ TEMPLATE = """<!doctype html>
       </div>
       <div class="segmented" role="group" aria-label="Version">
         <button type="button" class="seg" data-avail="all" aria-pressed="true">Any version</button>
-        <button type="button" class="seg" data-avail="release" aria-pressed="false">In {release}</button>
+        <button type="button" class="seg" data-avail="new" aria-pressed="false">New or improved in {release}</button>
       </div>
       <p class="filter-count" id="ctl-count" role="status" aria-live="polite"></p>
     </div>

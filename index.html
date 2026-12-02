@@ -7,7 +7,7 @@
 
     data-download-base  The folder URL the files are downloaded from. Each
                         download link is this value followed by the file name,
-                        e.g. <base>Crossfade-0.1.0-macos-arm64.dmg
+                        e.g. <base>Crossfade-0.2.0-macos-arm64.dmg
                           GitHub releases:   https://github.com/OWNER/REPO/releases/latest/download/
                           Next to this page: ./  (or downloads/ for a sub-folder)
                           Any other host:    https://files.example.com/crossfade/
@@ -62,7 +62,7 @@
         <button type="button" class="seg" data-pick="win" aria-pressed="false">Windows</button>
       </div>
       <div class="topbar-right">
-        <span class="status"><span class="dot" aria-hidden="true"></span><span><span class="sr-only">Version </span>v0.1.0</span></span>
+        <span class="status"><span class="dot" aria-hidden="true"></span><span><span class="sr-only">Version </span>v0.2.0</span></span>
         <span class="hmeter" aria-hidden="true"><i style="--l:.64"></i><i style="--l:.6"></i></span>
         <a class="icon-btn" href="#install" title="Install notes" aria-label="Install notes">
           <svg class="ico" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false"><circle r="4.4"/><circle r="1.54"/><path d="M4.4 0H7.04M3.11 3.11L4.98 4.98M0 4.4V7.04M-3.11 3.11L-4.98 4.98M-4.4 0H-7.04M-3.11-3.11L-4.98-4.98M0-4.4V-7.04M3.11-3.11L4.98-4.98"/></svg>
@@ -88,7 +88,7 @@
           <div><dt>Hot cues</dt><dd>8</dd></div>
           <div><dt>Effects</dt><dd>28</dd></div>
           <div><dt>Stems</dt><dd>4</dd></div>
-          <div><dt>Mappings</dt><dd>32</dd></div>
+          <div><dt>Mappings</dt><dd>104</dd></div>
         </dl>
       </div>
 
@@ -113,30 +113,30 @@
 
       <div class="transport">
         <div class="dl-slot">
-          <a class="dl" id="dl-mac" data-platform="mac" data-file="Crossfade-0.1.0-macos-arm64.dmg" href="Crossfade-0.1.0-macos-arm64.dmg" download>
+          <a class="dl" id="dl-mac" data-platform="mac" data-file="Crossfade-0.2.0-macos-arm64.dmg" href="Crossfade-0.2.0-macos-arm64.dmg" download>
             <svg class="ico" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false"><path d="M0-7.8V3.1M-4.7-1L0 3.6L4.7-1M-7.3 7.8H7.3"/></svg>
             <span class="dl-text">
               <span class="dl-label">Download for macOS</span>
-              <span class="dl-meta">Apple Silicon · .dmg · 11.0 MB</span>
+              <span class="dl-meta">Apple Silicon · .dmg · 11.5 MB</span>
             </span>
             <span class="dl-rec">Your system</span>
           </a>
-          <p class="dl-file">Crossfade-0.1.0-macos-arm64.dmg · macOS 11 or later</p>
+          <p class="dl-file">Crossfade-0.2.0-macos-arm64.dmg · macOS 11 or later</p>
         </div>
         <div class="dl-slot">
-          <a class="dl" id="dl-win" data-platform="win" data-file="Crossfade-0.1.0-windows-x64.zip" href="Crossfade-0.1.0-windows-x64.zip" download>
+          <a class="dl" id="dl-win" data-platform="win" data-file="Crossfade-0.2.0-windows-x64-setup.exe" href="Crossfade-0.2.0-windows-x64-setup.exe" download>
             <svg class="ico" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false"><path d="M0-7.8V3.1M-4.7-1L0 3.6L4.7-1M-7.3 7.8H7.3"/></svg>
             <span class="dl-text">
               <span class="dl-label">Download for Windows</span>
-              <span class="dl-meta">64-bit · .zip · 13.0 MB</span>
+              <span class="dl-meta">64-bit · installer · 9.6 MB</span>
             </span>
             <span class="dl-rec">Your system</span>
           </a>
-          <p class="dl-file">Crossfade-0.1.0-windows-x64.zip · no installer</p>
+          <p class="dl-file">Crossfade-0.2.0-windows-x64-setup.exe · or the <a data-file="Crossfade-0.2.0-windows-x64.zip" href="Crossfade-0.2.0-windows-x64.zip" download>portable .zip</a> (13.6 MB)</p>
         </div>
       </div>
 
-      <p class="hero-foot">Version 0.1.0. The Mac app isn't notarized and the Windows app isn't code-signed yet, so the first launch takes an extra click: see the <a href="#install">install notes</a>.</p>
+      <p class="hero-foot">Version 0.2.0: 104 controller mappings, including every Pioneer DJ and AlphaTheta model with a published MIDI list, a Windows installer and a new app icon. The Mac app isn't notarized and the Windows app isn't code-signed yet, so the first launch takes an extra click: see the <a href="#install">install notes</a>.</p>
     </section>
 
     <div class="duo">
@@ -151,7 +151,7 @@
 
       <section class="panel early" aria-labelledby="early-title">
         <h2 class="panel-cap" id="early-title"><span class="dot warn" aria-hidden="true"></span>Early release</h2>
-        <p>Version 0.1.0 has been run on macOS (Apple Silicon) with the built-in audio device and real music files.</p>
+        <p>Version 0.2.0 has been run on macOS (Apple Silicon) with the built-in audio device and real music files.</p>
         <p>It has not yet been used with a DJ controller, a multichannel audio interface or turntables, so the controller mappings and timecode support are untested on real hardware. Try it at home before you rely on it at a gig.</p>
       </section>
     </div>
@@ -161,7 +161,7 @@
       <div class="sec-head">
         <span class="tag" data-deck="2" aria-hidden="true">2</span>
         <h2 id="features-title">Features</h2>
-        <p>Everything here is in version 0.1.0.</p>
+        <p>Everything here is in version 0.2.0.</p>
       </div>
 
       <div class="features">
@@ -250,12 +250,11 @@
 
         <article class="panel card" data-deck="2">
           <p class="cap">Controllers</p>
-          <h3>32 controller mappings</h3>
-          <p>Pioneer DJ, Hercules, Denon DJ, Allen &amp; Heath and Reloop, each written from the manufacturer's own MIDI document. A setup wizard, MIDI learn and a mapping editor cover anything else, and several devices can be used at once.</p>
-          <p>The next release adds 72 more, covering every Pioneer DJ and AlphaTheta controller, player and mixer with a published MIDI list, plus Rane. <a href="controllers.html">See every supported controller</a>.</p>
+          <h3>104 controller mappings</h3>
+          <p>Every Pioneer DJ and AlphaTheta controller, CDJ/XDJ player and DJM mixer with a published MIDI list, plus Rane, Hercules, Denon DJ, Allen &amp; Heath and Reloop, each written from the manufacturer's own MIDI document. A setup wizard, MIDI learn and a mapping editor cover anything else, and several devices can be used at once. <a href="controllers.html">See every supported controller</a>.</p>
           <p class="caption">None of the mappings has been tested on the hardware yet.</p>
           <div class="ui" aria-hidden="true">
-            <span class="chip">Pioneer DJ</span><span class="chip">Hercules</span><span class="chip">Denon DJ</span><span class="chip">Allen &amp; Heath</span><span class="chip">Reloop</span>
+            <span class="chip">Pioneer DJ</span><span class="chip">AlphaTheta</span><span class="chip">Rane</span><span class="chip">Hercules</span><span class="chip">Denon DJ</span><span class="chip">Allen &amp; Heath</span><span class="chip">Reloop</span>
           </div>
         </article>
 
@@ -468,7 +467,7 @@
             <span class="chip yours">Your system</span>
           </div>
           <ol class="steps">
-            <li>Open <code>Crossfade-0.1.0-macos-arm64.dmg</code> and drag <strong>Crossfade</strong> into your Applications folder.</li>
+            <li>Open <code>Crossfade-0.2.0-macos-arm64.dmg</code> and drag <strong>Crossfade</strong> onto the <strong>Applications</strong> shortcut beside it.</li>
             <li>Crossfade is ad-hoc signed, not notarized by Apple, so macOS stops the first launch. <strong>Right-click</strong> (or Control-click) Crossfade in Applications, choose <strong>Open</strong>, then <strong>Open</strong> again.</li>
             <li>No Open button? Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the message about Crossfade and click <strong>Open Anyway</strong>. Recent versions of macOS only offer this way.</li>
             <li>If macOS asks for microphone access, allow it: Crossfade needs it for timecode vinyl, a microphone or line inputs.</li>
@@ -479,14 +478,14 @@
         <section class="panel" data-platform="win" aria-labelledby="win-title">
           <div class="os-head">
             <h3 id="win-title">Windows</h3>
-            <span class="chip">64-bit (x64)</span><span class="chip">No installer</span>
+            <span class="chip">64-bit (x64)</span><span class="chip">No admin rights needed</span>
             <span class="chip yours">Your system</span>
           </div>
           <ol class="steps">
-            <li>Right-click <code>Crossfade-0.1.0-windows-x64.zip</code> and choose <strong>Extract All</strong>.</li>
-            <li>Open the extracted <code>Crossfade-0.1.0-windows-x64</code> folder and run <strong>crossfade.exe</strong>. There's nothing to install.</li>
-            <li>If SmartScreen says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the app isn't code-signed yet.</li>
-            <li>The folder also holds <code>crossfade-import.exe</code> (the command-line library importer), the controller mappings and the documentation.</li>
+            <li>Run <code>Crossfade-0.2.0-windows-x64-setup.exe</code>. If SmartScreen says “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the installer isn't code-signed yet.</li>
+            <li>Follow the installer. It installs for your account only, so it doesn't ask for administrator rights, and adds Crossfade to the Start menu (and to the desktop, if you tick that).</li>
+            <li>To remove it, use <strong>Settings → Apps</strong>. Your library and settings are kept.</li>
+            <li>Rather not install? The <a data-file="Crossfade-0.2.0-windows-x64.zip" href="Crossfade-0.2.0-windows-x64.zip" download>portable .zip</a> runs from any folder: extract it and run <strong>crossfade.exe</strong>. Both include <code>crossfade-import.exe</code> (the command-line library importer), the controller mappings and the documentation.</li>
           </ol>
           <p class="os-note">Audio goes through Windows' WASAPI; ASIO isn't included in this build.</p>
         </section>
@@ -505,9 +504,9 @@
         <p>Something not working? Fill this in and it opens as a bug report on GitHub, ready to submit.</p>
       </div>
 
-      <form class="panel report" id="report-form" action="https://github.com/TeamBrainStorm/crossfade/issues/new" method="get" target="_blank" data-version="0.1.0">
+      <form class="panel report" id="report-form" action="https://github.com/TeamBrainStorm/crossfade/issues/new" method="get" target="_blank" data-version="0.2.0">
         <input type="hidden" name="template" value="bug_report.yml">
-        <input type="hidden" name="version" value="0.1.0">
+        <input type="hidden" name="version" value="0.2.0">
 
         <div class="field field-wide">
           <label for="bug-title">Issue name</label>
@@ -525,6 +524,12 @@
             <option value="Allen &amp; Heath Xone:K2"></option>
             <option value="Allen &amp; Heath Xone:K3"></option>
             <option value="Allen &amp; Heath Xone:PX5"></option>
+            <option value="AlphaTheta CDJ-1500X"></option>
+            <option value="AlphaTheta CDJ-3000X"></option>
+            <option value="AlphaTheta DJM-A7"></option>
+            <option value="AlphaTheta euphonia"></option>
+            <option value="AlphaTheta OMNIS-DUO"></option>
+            <option value="AlphaTheta RMX-IGNITE"></option>
             <option value="Denon DJ MC4000"></option>
             <option value="Denon DJ MC6000MK2"></option>
             <option value="Denon DJ MCX8000"></option>
@@ -533,23 +538,89 @@
             <option value="Hercules DJControl Inpulse 300"></option>
             <option value="Hercules DJControl Inpulse 500"></option>
             <option value="Hercules DJControl Starlight"></option>
+            <option value="Pioneer DJ CDJ-2000"></option>
+            <option value="Pioneer DJ CDJ-2000NXS"></option>
+            <option value="Pioneer DJ CDJ-2000NXS2"></option>
+            <option value="Pioneer DJ CDJ-3000"></option>
+            <option value="Pioneer DJ CDJ-350"></option>
+            <option value="Pioneer DJ CDJ-400"></option>
+            <option value="Pioneer DJ CDJ-850"></option>
+            <option value="Pioneer DJ CDJ-900"></option>
+            <option value="Pioneer DJ CDJ-900NXS"></option>
+            <option value="Pioneer DJ CDJ-TOUR1"></option>
             <option value="Pioneer DJ DDJ-1000"></option>
+            <option value="Pioneer DJ DDJ-1000SRT"></option>
             <option value="Pioneer DJ DDJ-200"></option>
             <option value="Pioneer DJ DDJ-400"></option>
             <option value="Pioneer DJ DDJ-800"></option>
+            <option value="Pioneer DJ DDJ-ERGO"></option>
             <option value="Pioneer DJ DDJ-FLX10"></option>
+            <option value="Pioneer DJ DDJ-FLX2"></option>
             <option value="Pioneer DJ DDJ-FLX4"></option>
             <option value="Pioneer DJ DDJ-FLX6"></option>
             <option value="Pioneer DJ DDJ-GRV6"></option>
+            <option value="Pioneer DJ DDJ-RB"></option>
             <option value="Pioneer DJ DDJ-REV1"></option>
             <option value="Pioneer DJ DDJ-REV5"></option>
             <option value="Pioneer DJ DDJ-REV7"></option>
+            <option value="Pioneer DJ DDJ-RR"></option>
+            <option value="Pioneer DJ DDJ-RX"></option>
+            <option value="Pioneer DJ DDJ-RZ"></option>
+            <option value="Pioneer DJ DDJ-RZX"></option>
+            <option value="Pioneer DJ DDJ-S1"></option>
+            <option value="Pioneer DJ DDJ-SB"></option>
             <option value="Pioneer DJ DDJ-SB2"></option>
             <option value="Pioneer DJ DDJ-SB3"></option>
+            <option value="Pioneer DJ DDJ-SP1"></option>
+            <option value="Pioneer DJ DDJ-SR"></option>
+            <option value="Pioneer DJ DDJ-SR2"></option>
+            <option value="Pioneer DJ DDJ-SX"></option>
+            <option value="Pioneer DJ DDJ-SX2"></option>
             <option value="Pioneer DJ DDJ-SX3"></option>
+            <option value="Pioneer DJ DDJ-SZ"></option>
+            <option value="Pioneer DJ DDJ-SZ2"></option>
+            <option value="Pioneer DJ DDJ-WeGO"></option>
+            <option value="Pioneer DJ DDJ-WeGO2"></option>
+            <option value="Pioneer DJ DDJ-WeGO3"></option>
+            <option value="Pioneer DJ DDJ-WeGO4"></option>
+            <option value="Pioneer DJ DDJ-XP1"></option>
+            <option value="Pioneer DJ DDJ-XP2"></option>
+            <option value="Pioneer DJ DJM-2000"></option>
+            <option value="Pioneer DJ DJM-2000NXS"></option>
             <option value="Pioneer DJ DJM-250MK2"></option>
             <option value="Pioneer DJ DJM-450"></option>
+            <option value="Pioneer DJ DJM-750"></option>
             <option value="Pioneer DJ DJM-750MK2"></option>
+            <option value="Pioneer DJ DJM-850"></option>
+            <option value="Pioneer DJ DJM-900NXS"></option>
+            <option value="Pioneer DJ DJM-900SRT"></option>
+            <option value="Pioneer DJ DJM-A9"></option>
+            <option value="Pioneer DJ DJM-S11"></option>
+            <option value="Pioneer DJ DJM-S5"></option>
+            <option value="Pioneer DJ DJM-S7"></option>
+            <option value="Pioneer DJ DJM-S9"></option>
+            <option value="Pioneer DJ DJM-T1"></option>
+            <option value="Pioneer DJ DJM-TOUR1"></option>
+            <option value="Pioneer DJ DJM-V10"></option>
+            <option value="Pioneer DJ OPUS-QUAD"></option>
+            <option value="Pioneer DJ PLX-CRSS12"></option>
+            <option value="Pioneer DJ XDJ-1000"></option>
+            <option value="Pioneer DJ XDJ-1000MK2"></option>
+            <option value="Pioneer DJ XDJ-700"></option>
+            <option value="Pioneer DJ XDJ-AERO"></option>
+            <option value="Pioneer DJ XDJ-AN"></option>
+            <option value="Pioneer DJ XDJ-AZ"></option>
+            <option value="Pioneer DJ XDJ-R1"></option>
+            <option value="Pioneer DJ XDJ-RR"></option>
+            <option value="Pioneer DJ XDJ-RX"></option>
+            <option value="Pioneer DJ XDJ-RX2"></option>
+            <option value="Pioneer DJ XDJ-RX3"></option>
+            <option value="Pioneer DJ XDJ-XZ"></option>
+            <option value="Rane MP2014"></option>
+            <option value="Rane MP2015"></option>
+            <option value="Rane ONE"></option>
+            <option value="Rane Sixty-Four"></option>
+            <option value="Rane Sixty-Two"></option>
             <option value="Reloop Beatmix 4"></option>
             <option value="Reloop Mixon 4"></option>
           </datalist>
@@ -566,7 +637,7 @@
             </div>
             <input id="bug-os-version" type="text" maxlength="40" autocomplete="off" placeholder="Version, e.g. 15.1" aria-label="Operating system version (optional)">
           </div>
-          <p class="field-hint">Crossfade version 0.1.0 is added for you.</p>
+          <p class="field-hint">Crossfade version 0.2.0 is added for you.</p>
         </div>
 
         <div class="field field-wide">
@@ -599,7 +670,7 @@
   <footer class="statusbar">
     <div class="statusbar-row">
       <span class="wordmark">Crossfade</span>
-      <span class="mono">0.1.0</span>
+      <span class="mono">0.2.0</span>
       <span>Licensed MIT OR Apache-2.0</span>
       <a data-repo-link href="#" hidden>All releases on GitHub</a>
       <p class="legal">Crossfade is an original project, not affiliated with any commercial DJ product. Serato, rekordbox, Traktor, VirtualDJ, MixVibes, Apple Music, iTunes, Ableton Link and the controller brands named here are trademarks of their owners.</p>

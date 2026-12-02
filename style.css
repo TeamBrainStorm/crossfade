@@ -1416,8 +1416,8 @@ html:not(.js) .tabs-row { display: none; }
 }
 
 /* Status chips: the app's state colours. */
-.chip.st-rel { background: rgba(62, 194, 90, 0.16); color: var(--go); }
-.chip.st-next { background: rgba(242, 201, 76, 0.16); color: var(--loop); }
+.chip.st-new { background: rgba(62, 194, 90, 0.16); color: var(--go); }
+.chip.st-old { background: var(--ctl); color: var(--text2); }
 .chip.st-doc { background: var(--ctl); color: var(--text2); }
 .chip.st-comm { background: rgba(185, 140, 245, 0.16); color: var(--deck2-accent); }
 a.chip { text-decoration: none; }
