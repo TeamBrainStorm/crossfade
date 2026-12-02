@@ -249,7 +249,7 @@
   },
   {
     "audio": false,
-    "controls": 29,
+    "controls": 30,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -372,7 +372,7 @@
     "vendor": "Denon DJ"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 252,
     "decks": 4,
     "displays": 0,
@@ -397,9 +397,9 @@
     "leds": 0,
     "name": "Denon DJ MC6000MK2",
     "profile_decks": 4,
-    "source": "Denon DJ 'MC6000MK2 MIDI CMD List' (MC6000MK2 MIDI COMMAND LIST.xlsx, 2015-04-27), https://cdn.inmusicbrands.com/denondj/MC6000Mk2/MC6000MK2_MIDI_Command_List.zip",
+    "source": "Denon DJ 'MC6000MK2 MIDI CMD List' (MC6000MK2 MIDI COMMAND LIST.xlsx, 2015-04-27), https://cdn.inmusicbrands.com/denondj/MC6000Mk2/MC6000MK2_MIDI_Command_List.zip ; sound card: Denon DJ 'MC6000MK2 Owner's Manual' (English, file MC6000MK2_ENGLISH.pdf, no version number), https://cdn.inmusicbrands.com/denondj/MC6000Mk2/MC6000MK2_ENGLISH.pdf",
     "tier": "documented",
-    "unverified": 18,
+    "unverified": 19,
     "vendor": "Denon DJ"
   },
   {
@@ -496,7 +496,7 @@
     "vendor": "Hercules"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 138,
     "decks": 2,
     "displays": 0,
@@ -521,9 +521,9 @@
     "leds": 72,
     "name": "Hercules DJControl Inpulse 300",
     "profile_decks": 0,
-    "source": "Hercules 'DJControl Inpulse 300 - List of MIDI commands' V1.2, https://ts.hercules.com/download/sound/manuals/DJC_Inpulse300/DJControlInpulse300_MIDI_Commands_V_1_2.pdf ; control functions from the Hercules 'DJControl Inpulse 300 User Manual' (EN), https://ts.hercules.com/download/sound/manuals/DJC_Inpulse300/DJControl_Inpulse_300_User_Manual_EN.pdf",
+    "source": "Hercules 'DJControl Inpulse 300 - List of MIDI commands' V1.2, https://ts.hercules.com/download/sound/manuals/DJC_Inpulse300/DJControlInpulse300_MIDI_Commands_V_1_2.pdf ; control functions from the Hercules 'DJControl Inpulse 300 User Manual' (EN), https://ts.hercules.com/download/sound/manuals/DJC_Inpulse300/DJControl_Inpulse_300_User_Manual_EN.pdf ; sound card: the same 'DJControl Inpulse 300 User manual' (EN, no version number), sections 2 and 5.2, https://ts.hercules.com/download/sound/manuals/DJC_Inpulse300/DJControl_Inpulse_300_User_Manual_EN.pdf",
     "tier": "documented",
-    "unverified": 14,
+    "unverified": 15,
     "vendor": "Hercules"
   },
   {
@@ -647,7 +647,7 @@
     "profile_decks": 1,
     "source": "CDJ-2000NXS Operating Instructions <DRI1052-A>, \"List of MIDI Messages\" p. 42, PIONEER CORPORATION (c) 2012, https://downloads.support.alphatheta.com/manuals/CDJ_2000NXS_DRI1052_manual.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 24,
+    "unverified": 25,
     "vendor": "Pioneer DJ"
   },
   {
@@ -864,7 +864,7 @@
     "profile_decks": 1,
     "source": "CDJ-900NXS Operating Instructions <DRI1168-A>, \"List of MIDI Messages\" p. 36, PIONEER CORPORATION (c) 2013, https://downloads.support.alphatheta.com/manuals/CDJ_900NXS_DRI1168_manual.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 21,
+    "unverified": 22,
     "vendor": "Pioneer DJ"
   },
   {
@@ -931,7 +931,7 @@
   },
   {
     "audio": false,
-    "controls": 498,
+    "controls": 504,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -957,7 +957,7 @@
     "profile_decks": 4,
     "source": "DDJ-1000SRT List of MIDI message (no version number printed; file E1), Pioneer DJ, https://downloads.support.alphatheta.com/firmwares/dj-controllers/DDJ-1000SRT/DDJ-1000SRT_MIDI_Message_List_E1.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 30,
+    "unverified": 31,
     "vendor": "Pioneer DJ"
   },
   {
@@ -1054,7 +1054,7 @@
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 209,
     "decks": 4,
     "displays": 0,
@@ -1079,13 +1079,13 @@
     "leds": 80,
     "name": "Pioneer DJ DDJ-ERGO",
     "profile_decks": 4,
-    "source": "DDJ-ERGO List of MIDI Messages (DRH1149-A-EN), Pioneer Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-ERGO-V/DRH1149A_EN.pdf (retrieved 2026-12-02); roles from the DDJ-ERGO Hardware Diagrams for Serato DJ Intro (DRH1151-A-EN) and TRAKTOR PRO 2.6.0 (DRH1127-C-E); port name from PIONEER_DDJ-ERGO_V120.tsi, https://downloads.support.alphatheta.com/midi-mapping/dj-controllers/DDJ-ERGO/PIONEER_DDJ-ERGO_V120.zip",
+    "source": "DDJ-ERGO List of MIDI Messages (DRH1149-A-EN), Pioneer Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-ERGO-V/DRH1149A_EN.pdf (retrieved 2026-12-02); roles from the DDJ-ERGO Hardware Diagrams for Serato DJ Intro (DRH1151-A-EN) and TRAKTOR PRO 2.6.0 (DRH1127-C-E); port name from PIONEER_DDJ-ERGO_V120.tsi, https://downloads.support.alphatheta.com/midi-mapping/dj-controllers/DDJ-ERGO/PIONEER_DDJ-ERGO_V120.zip; sound card: DDJ-ERGO-K / DDJ-ERGO LIMITED Operating Instructions (DRI1103-A), https://downloads.support.alphatheta.com/manuals/DDJ_ERGO_DRI1103A_manual.pdf",
     "tier": "documented",
     "unverified": 17,
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 298,
     "decks": 4,
     "displays": 24,
@@ -1110,9 +1110,9 @@
     "leds": 97,
     "name": "Pioneer DJ DDJ-FLX10",
     "profile_decks": 4,
-    "source": "DDJ-FLX10 List of MIDI message ((c) 2023 AlphaTheta Corporation, no version number), https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX10/DDJ-FLX10_MIDI_Message_List_E1.pdf (retrieved 2026-11-28); button roles from DDJ-FLX10 Hardware Diagram for rekordbox, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX10/DDJ-FLX10_HardwareDiagram_rekordbox_E1.pdf",
+    "source": "DDJ-FLX10 List of MIDI message ((c) 2023 AlphaTheta Corporation, no version number), https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX10/DDJ-FLX10_MIDI_Message_List_E1.pdf (retrieved 2026-11-28); button roles from DDJ-FLX10 Hardware Diagram for rekordbox, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX10/DDJ-FLX10_HardwareDiagram_rekordbox_E1.pdf; sound card: DDJ-FLX10 Instruction Manual (DRI1822-D), https://downloads.support.alphatheta.com/manuals/DDJ_FLX10_DRI1822D_manual.pdf",
     "tier": "documented",
-    "unverified": 20,
+    "unverified": 22,
     "vendor": "Pioneer DJ"
   },
   {
@@ -1147,7 +1147,7 @@
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 122,
     "decks": 2,
     "displays": 0,
@@ -1174,7 +1174,7 @@
     "profile_decks": 2,
     "source": "DDJ-FLX4 List of MIDI messages Ver 1.0, AlphaTheta Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-FLX4/DDJ-FLX4_MIDI_message_List_E1.pdf",
     "tier": "documented",
-    "unverified": 15,
+    "unverified": 16,
     "vendor": "Pioneer DJ"
   },
   {
@@ -1333,7 +1333,7 @@
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
+    "audio": true,
     "controls": 137,
     "decks": 2,
     "displays": 0,
@@ -1358,9 +1358,9 @@
     "leds": 44,
     "name": "Pioneer DJ DDJ-REV7",
     "profile_decks": 2,
-    "source": "DDJ-REV7 List of MIDI messages ((c) 2024 AlphaTheta Corporation, DDJ-REV7_MIDI_message_List_E2.pdf, PDF dated 2024-02-19, no version number), https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-REV7/DDJ-REV7_MIDI_message_List_E2.pdf (retrieved 2026-12-02); first written from revision E1 and checked against E2",
+    "source": "DDJ-REV7 List of MIDI messages ((c) 2024 AlphaTheta Corporation, DDJ-REV7_MIDI_message_List_E2.pdf, PDF dated 2024-02-19, no version number), https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-REV7/DDJ-REV7_MIDI_message_List_E2.pdf (retrieved 2026-12-02); first written from revision E1 and checked against E2; sound card: DDJ-REV7 Instruction Manual (DRI1713-D), https://downloads.support.alphatheta.com/manuals/DDJ_REV7_DRI1713D_manual.pdf",
     "tier": "documented",
-    "unverified": 20,
+    "unverified": 23,
     "vendor": "Pioneer DJ"
   },
   {
@@ -1396,11 +1396,11 @@
   },
   {
     "audio": false,
-    "controls": 406,
+    "controls": 414,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1422,16 +1422,16 @@
     "profile_decks": 4,
     "source": "DDJ-RX List of MIDI messages ver. 1.00, Pioneer DJ, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-RX/DDJ-RX_List_of_MIDI_Message_E.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 29,
+    "unverified": 30,
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
-    "controls": 420,
+    "audio": true,
+    "controls": 434,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1451,18 +1451,18 @@
     "leds": 178,
     "name": "Pioneer DJ DDJ-RZ",
     "profile_decks": 4,
-    "source": "DDJ-RZ List of MIDI messages version 1.00, Pioneer DJ, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-RZ/DDJ-RZ_MIDI_Message_List_E.pdf (retrieved 2026-12-02)",
+    "source": "DDJ-RZ List of MIDI messages version 1.00, Pioneer DJ, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-RZ/DDJ-RZ_MIDI_Message_List_E.pdf (retrieved 2026-12-02); sound card: DDJ-RZ Operating Instructions (DRI1319-A), https://downloads.support.alphatheta.com/manuals/DDJ_RZ_DRI1319A_manual.pdf",
     "tier": "documented",
-    "unverified": 30,
+    "unverified": 33,
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
-    "controls": 430,
+    "audio": true,
+    "controls": 444,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1482,9 +1482,9 @@
     "leds": 170,
     "name": "Pioneer DJ DDJ-RZX",
     "profile_decks": 4,
-    "source": "DDJ-RZX List of MIDI messages version 1.00, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-RZX/DDJ-RZX_MIDI_Message_List_E.pdf (retrieved 2026-12-02)",
+    "source": "DDJ-RZX List of MIDI messages version 1.00, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-RZX/DDJ-RZX_MIDI_Message_List_E.pdf (retrieved 2026-12-02); sound card: DDJ-RZX Operating Instructions (DRI1338-B), https://downloads.support.alphatheta.com/manuals/DDJ_RZX_DRI1338B_manual.pdf",
     "tier": "documented",
-    "unverified": 33,
+    "unverified": 36,
     "vendor": "Pioneer DJ"
   },
   {
@@ -1644,11 +1644,11 @@
   },
   {
     "audio": false,
-    "controls": 315,
+    "controls": 323,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1706,11 +1706,11 @@
   },
   {
     "audio": false,
-    "controls": 341,
+    "controls": 349,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1737,11 +1737,11 @@
   },
   {
     "audio": false,
-    "controls": 433,
+    "controls": 441,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": true,
@@ -1799,7 +1799,7 @@
   },
   {
     "audio": false,
-    "controls": 505,
+    "controls": 511,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -1825,12 +1825,12 @@
     "profile_decks": 4,
     "source": "DDJ-SZ List of MIDI messages version 1.00, Pioneer, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-SZ/DDJ-SZ_MIDI_Message_List_E.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 27,
+    "unverified": 28,
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
-    "controls": 523,
+    "audio": true,
+    "controls": 529,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -1854,9 +1854,9 @@
     "leds": 230,
     "name": "Pioneer DJ DDJ-SZ2",
     "profile_decks": 4,
-    "source": "DDJ-SZ2 List of MIDI messages version 1.00, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-SZ2/DDJ-SZ2_MIDI_Message_v100_E.pdf (retrieved 2026-12-02)",
+    "source": "DDJ-SZ2 List of MIDI messages version 1.00, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/dj-controllers/DDJ-SZ2/DDJ-SZ2_MIDI_Message_v100_E.pdf (retrieved 2026-12-02); sound card: DDJ-SZ2 Operating Instructions (DRI1425-A), https://downloads.support.alphatheta.com/manuals/DDJ_SZ2_DRI1425A_manual.pdf",
     "tier": "documented",
-    "unverified": 25,
+    "unverified": 27,
     "vendor": "Pioneer DJ"
   },
   {
@@ -2357,11 +2357,11 @@
   },
   {
     "audio": false,
-    "controls": 318,
+    "controls": 334,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": false,
@@ -2388,11 +2388,11 @@
   },
   {
     "audio": false,
-    "controls": 46,
+    "controls": 54,
     "decks": 2,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": false,
       "jog": false,
@@ -2414,16 +2414,16 @@
     "profile_decks": 2,
     "source": "DJM-S5 List of MIDI message (file DJM-S5_MIDI_Message_v100_E.pdf, (c) 2022 AlphaTheta Corporation), Pioneer DJ / AlphaTheta, https://downloads.support.alphatheta.com/software_info/dj-mixers/DJM-S5/DJM-S5_MIDI_Message_v100_E.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 14,
+    "unverified": 15,
     "vendor": "Pioneer DJ"
   },
   {
     "audio": false,
-    "controls": 238,
+    "controls": 246,
     "decks": 2,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": false,
@@ -2450,11 +2450,11 @@
   },
   {
     "audio": false,
-    "controls": 297,
+    "controls": 309,
     "decks": 4,
     "displays": 0,
     "features": {
-      "fader_start": false,
+      "fader_start": true,
       "fx": true,
       "hotcues": true,
       "jog": false,
@@ -2543,7 +2543,7 @@
   },
   {
     "audio": true,
-    "controls": 43,
+    "controls": 44,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -2662,7 +2662,7 @@
     "profile_decks": 1,
     "source": "XDJ-1000 Operating Instructions <DRI1238-A>, \"List of MIDI Messages\" pp. 32-33, PIONEER CORPORATION (c) 2014, https://downloads.support.alphatheta.com/manuals/XDJ_1000_DRI1238A_manual.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 22,
+    "unverified": 23,
     "vendor": "Pioneer DJ"
   },
   {
@@ -2693,7 +2693,7 @@
     "profile_decks": 1,
     "source": "XDJ-1000MK2 Operating Instructions <DRI1396-B>, \"List of MIDI Messages\" p. 38, Pioneer DJ Corporation (c) 2016, https://downloads.support.alphatheta.com/manuals/XDJ_1000MK2_DRI1396B_manual.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 22,
+    "unverified": 23,
     "vendor": "Pioneer DJ"
   },
   {
@@ -2724,7 +2724,7 @@
     "profile_decks": 1,
     "source": "XDJ-700 Operating Instructions <DRI1271-B>, \"List of MIDI Messages\" pp. 33-34, Pioneer DJ Corporation (c) 2015, https://downloads.support.alphatheta.com/manuals/XDJ_700_DRI1271B_manual.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 22,
+    "unverified": 23,
     "vendor": "Pioneer DJ"
   },
   {
@@ -2753,7 +2753,7 @@
     "leds": 97,
     "name": "Pioneer DJ XDJ-AERO",
     "profile_decks": 4,
-    "source": "DJ SYSTEM XDJ-AERO Operating Instructions <DRI1063-C>, List of MIDI Messages (pages 29-32), Pioneer Corporation, https://downloads.support.alphatheta.com/manuals/XDJ_AERO_DRI1063_manual.pdf (retrieved 2026-12-02); button roles from the XDJ-AERO TRAKTOR PRO 2 Connection Guide <DRX1024-A>, https://downloads.support.alphatheta.com/midi-mapping/all-in-one-dj-systems/XDJ-AERO/DRX1024A.pdf (retrieved 2026-12-02)",
+    "source": "DJ SYSTEM XDJ-AERO Operating Instructions <DRI1063-C>, List of MIDI Messages (pages 29-32), Pioneer Corporation, https://downloads.support.alphatheta.com/manuals/XDJ_AERO_DRI1063_manual.pdf (retrieved 2026-12-02); button roles from the XDJ-AERO TRAKTOR PRO 2 Connection Guide <DRX1024-A>, https://downloads.support.alphatheta.com/midi-mapping/all-in-one-dj-systems/XDJ-AERO/DRX1024A.pdf (retrieved 2026-12-02); sound card: DJ SYSTEM XDJ-AERO Operating Instructions <DRI1063-C>, Changing the [MIXER MODE] (page 26), https://downloads.support.alphatheta.com/manuals/XDJ_AERO_DRI1063_manual.pdf",
     "tier": "documented",
     "unverified": 18,
     "vendor": "Pioneer DJ"
@@ -2821,8 +2821,8 @@
     "vendor": "Pioneer DJ"
   },
   {
-    "audio": false,
-    "controls": 277,
+    "audio": true,
+    "controls": 281,
     "decks": 4,
     "displays": 0,
     "features": {
@@ -2843,12 +2843,12 @@
     "file": "pioneer-xdj-r1.toml",
     "jog": "capacitive",
     "kind": "",
-    "leds": 164,
+    "leds": 168,
     "name": "Pioneer DJ XDJ-R1",
     "profile_decks": 4,
     "source": "DJ SYSTEM XDJ-R1 Operating Instructions <DRI1083-A>, List of MIDI Messages (pages 28-34), Pioneer Corporation, https://downloads.support.alphatheta.com/manuals/XDJ_R1_DRI1083_manual.pdf (retrieved 2026-12-02); button roles from the XDJ-R1 Hardware Diagram ~TRAKTOR PRO2~, https://downloads.support.alphatheta.com/midi-mapping/all-in-one-dj-systems/XDJ-R1/XDJ-R1_HardwareDiagram_Traktor_E2.pdf (retrieved 2026-12-02)",
     "tier": "documented",
-    "unverified": 20,
+    "unverified": 21,
     "vendor": "Pioneer DJ"
   },
   {
@@ -2908,7 +2908,7 @@
     "leds": 78,
     "name": "Pioneer DJ XDJ-RX",
     "profile_decks": 4,
-    "source": "XDJ-RX List of MIDI messages Ver. 2.21, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/all-in-one-dj-systems/XDJ-RX/XDJ-RX_List_of_MIDI_Message_E_Ver221.pdf (retrieved 2026-12-02); button roles, MIXER MODE and USB audio channel names: XDJ-RX Operating Instructions (DRI1257), Pioneer DJ; MIDI port name: Pioneer DJ Traktor settings XDJ-RX_v103.tsi, https://downloads.support.alphatheta.com/midi-mapping/all-in-one-dj-systems/XDJ-RX/PIONEER_XDJ-RX_V103.zip",
+    "source": "XDJ-RX List of MIDI messages Ver. 2.21, Pioneer DJ Corporation, https://downloads.support.alphatheta.com/software_info/all-in-one-dj-systems/XDJ-RX/XDJ-RX_List_of_MIDI_Message_E_Ver221.pdf (retrieved 2026-12-02); button roles, MIXER MODE and USB audio channel names: XDJ-RX Operating Instructions (DRI1257), Pioneer DJ, https://downloads.support.alphatheta.com/manuals/XDJ_RX_DRI1257_manual.pdf (retrieved 2026-12-02); MIDI port name: Pioneer DJ Traktor settings XDJ-RX_v103.tsi, https://downloads.support.alphatheta.com/midi-mapping/all-in-one-dj-systems/XDJ-RX/PIONEER_XDJ-RX_V103.zip",
     "tier": "documented",
     "unverified": 17,
     "vendor": "Pioneer DJ"

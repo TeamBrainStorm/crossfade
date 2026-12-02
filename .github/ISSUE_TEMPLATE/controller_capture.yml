@@ -1,0 +1,45 @@
+name: Controller capture
+description: Send a recording of your DJ controller so its mapping can be checked against the real hardware.
+title: "Controller capture: "
+labels: ["controller capture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Crossfade's mappings are written from the manufacturers' documents, and none has been checked on real hardware yet. A capture from your controller fixes that.
+
+        **How to record one:** in Crossfade, click **MIDI** in the title bar, then **Record capture**. Move every control once, from left to right and top to bottom (each button, knob, fader, both jog wheels: touch, turn forwards, turn backwards), say what you did below, then click **Stop capture**. Then click **Send it to Crossfade…** and drag the `.capture` file into the box below.
+  - type: input
+    id: controller
+    attributes:
+      label: Controller
+      description: Brand and model, as on the device.
+      placeholder: Pioneer DJ DDJ-FLX4
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Crossfade version
+      value: "0.3.0"
+    validations:
+      required: true
+  - type: textarea
+    id: capture
+    attributes:
+      label: The capture file
+      description: Drag the .capture file here (it is a small text file of the MIDI messages, nothing else).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did while recording
+      description: The order you moved the controls in, and anything that didn't do what it should in Crossfade.
+      placeholder: "Deck 1: PLAY, CUE, SYNC, jog touch + turn forwards + backwards… Pads 1-8 in hot cue mode… Faders up and down…"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Controller firmware version (optional)

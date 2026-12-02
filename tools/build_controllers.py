@@ -17,10 +17,10 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = "0.2.0"
+RELEASE = "0.3.0"
 
-# Mapping files already in 0.1.0; every other file is new in RELEASE.
-IN_RELEASE = {
+# Mapping files already in 0.1.0; every other file arrived in 0.2.0.
+SINCE_0_1 = {
     "allen-heath-xone-96.toml", "allen-heath-xone-k1.toml", "allen-heath-xone-k2.toml",
     "allen-heath-xone-k3.toml", "allen-heath-xone-px5.toml", "denon-mc4000.toml",
     "denon-mc6000mk2.toml", "denon-mcx8000.toml", "hercules-djcontrol-compact.toml",
@@ -34,13 +34,59 @@ IN_RELEASE = {
     "pioneer-djm-450.toml", "pioneer-djm-750mk2.toml", "reloop-beatmix-4.toml",
     "reloop-mixon-4.toml",
 }
-# In 0.1.0 and improved in RELEASE.
+# Improved in RELEASE: what changed, shown in the Notes column.
 IMPROVED = {
-    "pioneer-ddj-800.toml": "Updated to Pioneer's newer MIDI list (4-channel FX select, tempo display).",
-    "pioneer-ddj-rev7.toml": "Updated to Pioneer's newer MIDI list (STEMS buttons).",
-    "pioneer-djm-250mk2.toml": "CUE now follows the mixer with the factory TOGGLE button type.",
-    "pioneer-djm-450.toml": "CUE and BEAT FX now follow the mixer with the factory TOGGLE button type.",
-    "pioneer-djm-750mk2.toml": "CUE, BEAT FX and FX channel select now follow the mixer with the factory TOGGLE button type.",
+    "alphatheta-cdj-1500x.toml": "VINYL / JOG MODE now per deck.",
+    "alphatheta-cdj-3000x.toml": "VINYL / JOG MODE now per deck.",
+    "alphatheta-euphonia.toml": "TALKOVER position mapped.",
+    "alphatheta-omnis-duo.toml": "VINYL / JOG MODE now per deck.",
+    "denon-mc6000mk2.toml": "Sound card set up automatically (master and headphones).",
+    "hercules-djcontrol-inpulse-300.toml": "Sound card set up automatically (master and headphones).",
+    "pioneer-cdj-2000.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-2000nxs.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-2000nxs2.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-3000.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-350.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-400.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-850.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-900.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-900nxs.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-cdj-tour1.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-1000srt.toml": "MIC switch mapped. VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-ergo.toml": "Sound card set up automatically (master and headphones).",
+    "pioneer-ddj-flx10.toml": "Sound card set up automatically (master and headphones, timecode inputs).",
+    "pioneer-ddj-flx2.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-flx4.toml": "Sound card set up automatically (master and headphones).",
+    "pioneer-ddj-rev7.toml": "Sound card set up automatically (external-mixer outputs, timecode inputs).",
+    "pioneer-ddj-rr.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-rx.toml": "Fader start mapped. VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-rz.toml": "Sound card set up automatically (master and headphones, external-mixer outputs, timecode inputs). MIC switch mapped. Fader start mapped. VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-rzx.toml": "Sound card set up automatically (master and headphones, external-mixer outputs, timecode inputs). MIC switch mapped. Fader start mapped. VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-s1.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-sb.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-ddj-sr.toml": "Fader start mapped.",
+    "pioneer-ddj-sx.toml": "Fader start mapped.",
+    "pioneer-ddj-sx2.toml": "Fader start mapped.",
+    "pioneer-ddj-sz.toml": "MIC switch mapped.",
+    "pioneer-ddj-sz2.toml": "Sound card set up automatically (timecode inputs). MIC switch mapped.",
+    "pioneer-djm-s11.toml": "Fader start mapped.",
+    "pioneer-djm-s5.toml": "Fader start mapped.",
+    "pioneer-djm-s7.toml": "Fader start mapped.",
+    "pioneer-djm-s9.toml": "Fader start mapped.",
+    "pioneer-djm-v10.toml": "TALKOVER position mapped.",
+    "pioneer-opus-quad.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-1000.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-1000mk2.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-700.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-aero.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-an.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-az.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-r1.toml": "Sound card set up automatically (master and headphones). VINYL / JOG MODE now per deck. Deck select buttons and deck LEDs. Each TEMPO RANGE button picks its own range.",
+    "pioneer-xdj-rr.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-rx.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-rx2.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-rx3.toml": "VINYL / JOG MODE now per deck.",
+    "pioneer-xdj-xz.toml": "VINYL / JOG MODE now per deck.",
 }
 
 PLAYER = "Set the player to MIDI control mode and give each player its own MIDI channel: channel 1–4 drives deck 1–4."
@@ -194,10 +240,14 @@ def features(d):
         out.append("Mixer")
     if f["needle"]:
         out.append("Needle search")
+    if f["fader_start"]:
+        out.append("Fader start")
     if f["leds"]:
         out.append("LEDs")
     if d["displays"]:
         out.append("Displays")
+    if d["audio"]:
+        out.append("Sound card")
     return out
 
 
@@ -208,14 +258,11 @@ def esc(s):
 def row(d):
     k = kind_of(d)
     file = d["file"]
+    since = "0.1.0" if file in SINCE_0_1 else "0.2.0"
+    avail = f'<span class="chip st-old">Since {since}</span>'
+    avail_key = "old"
     if file in IMPROVED:
-        avail = f'<span class="chip st-old">Since 0.1.0</span> <span class="chip st-new">Improved in {RELEASE}</span>'
-        avail_key = "new"
-    elif file in IN_RELEASE:
-        avail = '<span class="chip st-old">Since 0.1.0</span>'
-        avail_key = "old"
-    else:
-        avail = f'<span class="chip st-new">New in {RELEASE}</span>'
+        avail += f' <span class="chip st-new">Improved in {RELEASE}</span>'
         avail_key = "new"
     url = first_url(d["source"])
     if d["tier"] == "community":
@@ -263,11 +310,11 @@ def build():
     data = json.loads((ROOT / "data" / "controllers.json").read_text())
     data.sort(key=lambda d: (list(KIND_LABEL).index(kind_of(d)), natural(model(d))))
     total = len(data)
-    in_rel = sum(1 for d in data if d["file"] in IN_RELEASE)
-    new = total - in_rel
+    in_rel = sum(1 for d in data if d["file"] in SINCE_0_1)
+    new = sum(1 for d in data if d["file"] in IMPROVED)
     pioneer = sum(1 for d in data if d["vendor"] in ("Pioneer DJ", "AlphaTheta"))
     rane = sum(1 for d in data if d["vendor"] == "Rane")
-    new_pr = sum(1 for d in data if d["file"] not in IN_RELEASE)
+    new_pr = sum(1 for d in data if d["file"] not in SINCE_0_1)
 
     sections = []
     deck_tag = 1
@@ -309,7 +356,7 @@ def build():
         sections="".join(sections), unsupported=unsupported,
     )
     (ROOT / "controllers.html").write_text(page)
-    print(f"controllers.html: {total} mappings ({new} new in {RELEASE}, {in_rel} since 0.1.0)")
+    print(f"controllers.html: {total} mappings ({new} improved in {RELEASE}, {in_rel} since 0.1.0)")
 
 
 def natural(s):
@@ -372,13 +419,15 @@ TEMPLATE = """<!doctype html>
           <div><dt>Mapped</dt><dd>{total}</dd></div>
           <div><dt>Pioneer / AlphaTheta</dt><dd>{pioneer}</dd></div>
           <div><dt>Rane</dt><dd>{rane}</dd></div>
-          <div><dt>New in {release}</dt><dd>{new}</dd></div>
+          <div><dt>Improved in {release}</dt><dd>{new}</dd></div>
         </dl>
       </div>
 
       <div class="status-key">
-        <div class="key-item"><span class="chip st-new">New in {release}</span><p>Added in the current version: {new} mappings, mostly Pioneer DJ, AlphaTheta and Rane. Every mapping on this page is in the {release} download.</p></div>
+        <div class="key-item"><span class="chip st-new">Improved in {release}</span><p>{new} mappings gained something in the current version: sound-card routing, MIC switches, fader start, per-deck vinyl mode or deck select. The Notes column says what. Every mapping on this page is in the {release} download.</p></div>
+        <div class="key-item"><span class="chip st-old">Since 0.2.0</span><p>Added in 0.2.0, mostly Pioneer DJ, AlphaTheta and Rane.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
+        <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. On Windows, headphone cueing on Pioneer DJ controllers needs ASIO, which {release} doesn't include yet.</p></div>
         <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list or manual. The chip links to the document.</p></div>
         <div class="key-item"><span class="chip st-comm">Published capture</span><p>The manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit.</p></div>
       </div>
@@ -398,7 +447,7 @@ TEMPLATE = """<!doctype html>
       </div>
       <div class="segmented" role="group" aria-label="Version">
         <button type="button" class="seg" data-avail="all" aria-pressed="true">Any version</button>
-        <button type="button" class="seg" data-avail="new" aria-pressed="false">New or improved in {release}</button>
+        <button type="button" class="seg" data-avail="new" aria-pressed="false">Improved in {release}</button>
       </div>
       <p class="filter-count" id="ctl-count" role="status" aria-live="polite"></p>
     </div>

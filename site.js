@@ -38,13 +38,13 @@
   }
 
   var messages = {
-    mac: "This looks like a Mac, so the macOS download is highlighted. It needs Apple Silicon (M1 or later).",
+    mac: "This looks like a Mac, so the macOS download is highlighted. It runs on Apple Silicon and Intel Macs.",
     win: "This looks like a Windows PC, so the Windows download is highlighted.",
     mobile: "Crossfade is desktop software: download it on a Mac or a Windows PC.",
-    other: "Available for macOS on Apple Silicon and for 64-bit Windows."
+    other: "Available for macOS (Apple Silicon and Intel) and for 64-bit Windows."
   };
   var picked = {
-    mac: "Showing the macOS download (Apple Silicon, macOS 11 or later).",
+    mac: "Showing the macOS download (Apple Silicon and Intel, macOS 11 or later).",
     win: "Showing the Windows download (64-bit)."
   };
   var detectedText = doc.getElementById("detected-text");
