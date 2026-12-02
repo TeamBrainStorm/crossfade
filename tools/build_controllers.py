@@ -427,7 +427,7 @@ TEMPLATE = """<!doctype html>
         <div class="key-item"><span class="chip st-new">Improved in {release}</span><p>{new} mappings gained something in the current version: sound-card routing, MIC switches, fader start, per-deck vinyl mode or deck select. The Notes column says what. Every mapping on this page is in the {release} download.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.2.0</span><p>Added in 0.2.0, mostly Pioneer DJ, AlphaTheta and Rane.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
-        <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. On Windows, headphone cueing on Pioneer DJ controllers needs ASIO, which {release} doesn't include yet.</p></div>
+        <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. Untested on the hardware so far: please report if master or headphones come out of the wrong socket.</p></div>
         <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list or manual. The chip links to the document.</p></div>
         <div class="key-item"><span class="chip st-comm">Published capture</span><p>The manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit.</p></div>
       </div>
