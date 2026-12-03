@@ -38,20 +38,28 @@
   }
 
   var messages = {
-    mac: "This looks like a Mac, so the macOS download is highlighted. It runs on Apple Silicon and Intel Macs.",
+    mac: "This looks like a Mac: choose Apple Silicon (M1 and later) or Intel. About This Mac shows which you have.",
+    "mac-arm": "This looks like a Mac with Apple Silicon, so that download is highlighted.",
+    "mac-x86": "This looks like a Mac with an Intel processor, so that download is highlighted.",
     win: "This looks like a Windows PC, so the Windows download is highlighted.",
     mobile: "Crossfade is desktop software: download it on a Mac or a Windows PC.",
     other: "Available for macOS (Apple Silicon and Intel) and for 64-bit Windows."
   };
   var picked = {
-    mac: "Showing the macOS download (Apple Silicon and Intel, macOS 11 or later).",
+    mac: "Showing the macOS downloads: Apple Silicon or Intel, macOS 11 or later.",
     win: "Showing the Windows download (64-bit)."
   };
   var detectedText = doc.getElementById("detected-text");
 
+  // The Mac's chip, when the browser says (Chrome and Edge do; Safari and
+  // Firefox don't, and then both Mac downloads are lit).
+  var arch = "";
+
   function setPlatform(p, chosen) {
     each("[data-platform]", function (el) {
-      el.classList.toggle("is-lit", el.getAttribute("data-platform") === p);
+      var a = el.getAttribute("data-arch");
+      el.classList.toggle("is-lit", el.getAttribute("data-platform") === p &&
+        (!a || !arch || chosen || a === arch));
     });
     each("[data-pick]", function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === p));
@@ -59,11 +67,20 @@
     each(".dl-rec", function (el) {
       el.textContent = chosen ? "Selected" : "Your system";
     });
-    if (detectedText) detectedText.textContent = (chosen ? picked : messages)[p] || messages.other;
+    var key = !chosen && p === "mac" && arch ? "mac-" + arch : p;
+    if (detectedText) detectedText.textContent = (chosen ? picked : messages)[key] || messages.other;
   }
 
   var detected = detect();
   setPlatform(detected, false);
+  if (detected === "mac" && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (v) {
+      if (v.architecture === "arm" || v.architecture === "x86") {
+        arch = v.architecture;
+        setPlatform(detected, false);
+      }
+    }, function () {});
+  }
 
   each("[data-pick]", function (b) {
     b.addEventListener("click", function () {

@@ -715,10 +715,10 @@ html:not(.js) .platform-seg { display: none; }
 }
 .transport {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--panel-gap);
 }
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .transport { grid-template-columns: 1fr; }
 }
 .dl-slot { display: grid; gap: 6px; min-width: 0; }
