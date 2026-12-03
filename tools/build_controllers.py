@@ -17,7 +17,9 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = "0.3.0"
+RELEASE = "0.3.5"
+# The last release that changed mappings (0.3.5 changed none).
+IMPROVED_IN = "0.3.0"
 
 # Mapping files already in 0.1.0; every other file arrived in 0.2.0.
 SINCE_0_1 = {
@@ -34,7 +36,7 @@ SINCE_0_1 = {
     "pioneer-djm-450.toml", "pioneer-djm-750mk2.toml", "reloop-beatmix-4.toml",
     "reloop-mixon-4.toml",
 }
-# Improved in RELEASE: what changed, shown in the Notes column.
+# Improved in IMPROVED_IN: what changed, shown in the Notes column.
 IMPROVED = {
     "alphatheta-cdj-1500x.toml": "VINYL / JOG MODE now per deck.",
     "alphatheta-cdj-3000x.toml": "VINYL / JOG MODE now per deck.",
@@ -262,7 +264,7 @@ def row(d):
     avail = f'<span class="chip st-old">Since {since}</span>'
     avail_key = "old"
     if file in IMPROVED:
-        avail += f' <span class="chip st-new">Improved in {RELEASE}</span>'
+        avail += f' <span class="chip st-new">Improved in {IMPROVED_IN}</span>'
         avail_key = "new"
     url = first_url(d["source"])
     if d["tier"] == "community":
@@ -352,11 +354,11 @@ def build():
 
     page = TEMPLATE.format(
         total=total, in_rel=in_rel, new=new, pioneer=pioneer, rane=rane,
-        new_pr=new_pr, release=RELEASE,
+        new_pr=new_pr, release=RELEASE, improved_in=IMPROVED_IN,
         sections="".join(sections), unsupported=unsupported,
     )
     (ROOT / "controllers.html").write_text(page)
-    print(f"controllers.html: {total} mappings ({new} improved in {RELEASE}, {in_rel} since 0.1.0)")
+    print(f"controllers.html: {total} mappings ({new} improved in {IMPROVED_IN}, {in_rel} since 0.1.0)")
 
 
 def natural(s):
@@ -419,12 +421,12 @@ TEMPLATE = """<!doctype html>
           <div><dt>Mapped</dt><dd>{total}</dd></div>
           <div><dt>Pioneer / AlphaTheta</dt><dd>{pioneer}</dd></div>
           <div><dt>Rane</dt><dd>{rane}</dd></div>
-          <div><dt>Improved in {release}</dt><dd>{new}</dd></div>
+          <div><dt>Improved in {improved_in}</dt><dd>{new}</dd></div>
         </dl>
       </div>
 
       <div class="status-key">
-        <div class="key-item"><span class="chip st-new">Improved in {release}</span><p>{new} mappings gained something in the current version: sound-card routing, MIC switches, fader start, per-deck vinyl mode or deck select. The Notes column says what. Every mapping on this page is in the {release} download.</p></div>
+        <div class="key-item"><span class="chip st-new">Improved in {improved_in}</span><p>{new} mappings gained something in version {improved_in}: sound-card routing, MIC switches, fader start, per-deck vinyl mode or deck select. The Notes column says what. Every mapping on this page is in the {release} download.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.2.0</span><p>Added in 0.2.0, mostly Pioneer DJ, AlphaTheta and Rane.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
         <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. Untested on the hardware so far: please report if master or headphones come out of the wrong socket.</p></div>
@@ -447,7 +449,7 @@ TEMPLATE = """<!doctype html>
       </div>
       <div class="segmented" role="group" aria-label="Version">
         <button type="button" class="seg" data-avail="all" aria-pressed="true">Any version</button>
-        <button type="button" class="seg" data-avail="new" aria-pressed="false">Improved in {release}</button>
+        <button type="button" class="seg" data-avail="new" aria-pressed="false">Improved in {improved_in}</button>
       </div>
       <p class="filter-count" id="ctl-count" role="status" aria-live="polite"></p>
     </div>
