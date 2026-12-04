@@ -856,6 +856,38 @@ html:not(.js) .platform-seg { display: none; }
 }
 .card.wide { grid-column: 1 / -1; }
 
+/* Mix points card: an "Alpha" chip, the section strip along a track and
+   labelled pads (colours are the app's section colours). */
+.chip.alpha { min-height: 18px; background: rgba(242, 201, 76, 0.16); color: var(--warn); font-size: 11px; }
+.card .alpha-note strong { color: var(--warn); }
+.mixstrip {
+  display: flex;
+  gap: 1px;
+  width: 100%;
+  height: 22px;
+  border-radius: var(--radius-segment);
+  overflow: hidden;
+}
+.mixstrip span {
+  flex: var(--w) 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: var(--c);
+  color: #0d0e10;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* On narrow screens the strip shows colours only; the pads carry the names. */
+@media (max-width: 640px) {
+  .mixstrip span { padding: 0; color: transparent; }
+}
+.pads.mixpads { grid-template-columns: repeat(4, 72px); }
+.pads.mixpads .pad { gap: 5px; font-size: 11px; }
+
 .pads {
   display: grid;
   grid-template-columns: repeat(4, 44px);
