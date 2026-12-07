@@ -4,8 +4,8 @@ Independent DJ software for macOS and Windows. No subscription.
 
 - **Website:** https://teambrainstorm.github.io/crossfade/
 - **Downloads:** [latest release](https://github.com/TeamBrainStorm/crossfade/releases/latest)
-  - macOS (macOS 11 or later): `Crossfade-0.3.9.7-macos-apple-silicon.dmg`, `Crossfade-0.3.9.7-macos-intel.dmg`, or `Crossfade-0.3.9.7-macos-universal.dmg` for both
-  - Windows (64-bit): `Crossfade-0.3.9.7-windows-x64-setup.exe` (installer) or `Crossfade-0.3.9.7-windows-x64.zip` (portable)
+  - macOS (macOS 11 or later): `Crossfade-0.3.9.8-macos-apple-silicon.dmg`, `Crossfade-0.3.9.8-macos-intel.dmg`, or `Crossfade-0.3.9.8-macos-universal.dmg` for both
+  - Windows (64-bit): `Crossfade-0.3.9.8-windows-x64-setup.exe` (installer) or `Crossfade-0.3.9.8-windows-x64.zip` (portable)
 - **Supported controllers:** https://teambrainstorm.github.io/crossfade/controllers.html
 - **Update check:** the app reads `latest.json` here (`{"version", "url"}`); change it when a release is published.
 
