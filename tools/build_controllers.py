@@ -513,7 +513,7 @@ TEMPLATE = """<!doctype html>
         <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
         <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. Untested on the hardware so far: please report if master or headphones come out of the wrong socket.</p></div>
         <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list, manual or software mapping file. The chip links to the document.</p></div>
-        <div class="key-item"><span class="chip st-comm">Published capture</span><p>Published capture: the manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit. Inferred: the manufacturer's only file gives the numbers but not what each control does.</p></div>
+        <div class="key-item"><span class="chip st-comm">Published capture</span><p>The manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit. A chip reading Inferred means the manufacturer's only file gives the numbers but not what each control does.</p></div>
       </div>
 
       <p class="untested"><span class="dot warn" aria-hidden="true"></span><span><strong>None of these mappings has been tried on the real hardware yet.</strong> Each one is checked automatically: every control's messages are played through Crossfade and the decks must play, cue, scratch and mix. Simulated devices have been tested over real MIDI on macOS and Android. Try yours at home before a gig, and <a href="index.html#report">report anything that's wrong</a>.</span></p>
