@@ -17,11 +17,60 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = "0.4.0.1"
-# The last release that changed mappings (0.4.0.1 changed none).
+RELEASE = "0.4.0.2"
+# The last release that changed mappings (0.4.0.2 changed none).
 IMPROVED_IN = "0.3.0"
 
-# Mapping files already in 0.1.0; every other file arrived in 0.2.0.
+# Mapping files new in NEW_IN.
+NEW_IN = "0.4.0.2"
+NEW_FILES = {
+    "denon-dn-hc1000s.toml",
+    "denon-dn-hc4500.toml",
+    "denon-dn-hd2500.toml",
+    "denon-dn-mc6000.toml",
+    "denon-dn-s1200.toml",
+    "denon-dn-s3700.toml",
+    "denon-dn-sc2000.toml",
+    "denon-dn-x1600.toml",
+    "denon-dn-x1700.toml",
+    "denon-dn-x600.toml",
+    "denon-lc6000.toml",
+    "denon-mc2000.toml",
+    "denon-mc3000.toml",
+    "denon-mc7000.toml",
+    "denon-sc2900.toml",
+    "denon-sc3900.toml",
+    "hercules-dj-4set.toml",
+    "hercules-dj-console-4-mx.toml",
+    "hercules-dj-console-mk2.toml",
+    "hercules-dj-console-mk4.toml",
+    "hercules-dj-console-rmx.toml",
+    "hercules-dj-console-rmx2.toml",
+    "hercules-dj-control-mp3.toml",
+    "hercules-dj-control-mp3-e2.toml",
+    "hercules-dj-control-steel.toml",
+    "hercules-djcontrol-air.toml",
+    "hercules-djcontrol-air-plus.toml",
+    "hercules-djcontrol-glow.toml",
+    "hercules-djcontrol-instinct.toml",
+    "hercules-djcontrol-instinct-p8.toml",
+    "hercules-djcontrol-jogvision.toml",
+    "hercules-djcontrol-mp3-le.toml",
+    "hercules-djcontrol-wave.toml",
+    "hercules-p32-dj.toml",
+    "hercules-universal-dj.toml",
+    "pioneer-djm-5000.toml",
+    "pioneer-djm-900nxs2.toml",
+    "pioneer-djm-s3.toml",
+    "pioneer-mep-7000.toml",
+    "pioneer-rmx-1000.toml",
+    "pioneer-svm-1000.toml",
+    "rane-sixty-eight.toml",
+    "rane-sixty-one.toml",
+    "rane-ttm57mkii.toml",
+}
+
+# Mapping files already in 0.1.0; every other file arrived in 0.2.0 (or NEW_IN).
 SINCE_0_1 = {
     "allen-heath-xone-96.toml", "allen-heath-xone-k1.toml", "allen-heath-xone-k2.toml",
     "allen-heath-xone-k3.toml", "allen-heath-xone-px5.toml", "denon-mc4000.toml",
@@ -150,21 +199,46 @@ NOTES = {
     "Allen & Heath Xone:K3": "A generic controller: the layout is Crossfade's choice.",
     "Denon DJ MC6000MK2": "No LEDs: its LED protocol doesn't fit Crossfade's format yet.",
     "Hercules DJControl Starlight": "No MIDI list is published; built from Hercules' own software mappings.",
+    "Denon DJ MC7000": "Built from Denon's own Traktor mapping (Denon publishes no MIDI list).",
+    "Denon DJ MC3000": "Built from Denon's own Traktor mapping. No LEDs: its LED protocol doesn't fit Crossfade's format yet.",
+    "Denon DJ MC2000": "No LEDs: its LED protocol doesn't fit Crossfade's format yet.",
+    "Denon DJ DN-MC6000": "The original MC6000. No LEDs: its LED protocol doesn't fit Crossfade's format yet.",
+    "Denon DJ LC6000 PRIME": "One deck per unit, on MIDI channel 1.",
+    "Denon DJ DN-HC1000S": "Add-on: hot cues, loops and library. No transport.",
+    "Denon DJ SC2900 (Hybrid MIDI mode)": "Hybrid mode: play and the platter travel as timecode audio, so use it with timecode; buttons come over MIDI.",
+    "Denon DJ SC3900 (Hybrid MIDI mode)": "Hybrid mode: play and the platter travel as timecode audio, so use it with timecode; buttons come over MIDI.",
+    "Denon DJ DN-S3700": "Set each unit to its own MIDI channel 1–4. The motorised platter isn't mapped; the wheel bends the tempo.",
+    "Denon DJ DN-S1200": "Set each unit to its own MIDI channel 1–4. No LEDs.",
+    "Hercules DJControl AIR": "Hercules' only file for it is a Traktor mapping; what each control does was inferred from it.",
+    "Hercules DJControl Glow": "Built from Hercules' VirtualDJ mapping alone.",
+    "Rane Sixty-One": "The mixer only: it has no software buttons.",
+    "Rane TTM57mkII": "Deck 2 cue pads 5–8 aren't mapped: Rane's chart stops at 4.",
+    "Pioneer DJ DJM-900NXS2": TOGGLE,
+    "Pioneer DJ DJM-S3": TOGGLE,
+    "Pioneer DJ MEP-7000": "Controller A drives deck 1 and controller B deck 2.",
+    "Pioneer DJ RMX-1000": "TAP, the four X-PAD sounds as sampler 1–4 and the X-PAD level.",
 }
 
 NOT_SUPPORTED = [
     ("Pioneer DJ", [
-        ("DJM-900NXS2, DJM-S3", "Their MIDI lists are no longer online."),
         ("DJM-V10-LF", "Pioneer doesn't say whether it uses the DJM-V10 list. The DJM-V10 mapping may work: assign it in the Controllers window."),
         ("DJM-V5", "No MIDI list published."),
         ("DDJ-T1", "Traktor drives it over HID, and its messages aren't published."),
-        ("RMX-1000, RMX-500, DJS-1000, SEP-C1", "No MIDI list found."),
+        ("RMX-500, SEP-C1, SLAB", "No usable MIDI list found."),
         ("DJM-800, DJM-909, DJM-1000 and older", "MIDI over a DIN cable only, not USB."),
     ]),
     ("Rane", [
         ("ONE MKII, Four, Performer, System One", "Rane publishes no MIDI list, and published captures don't cover the transport."),
         ("Twelve, Twelve MKII", "No MIDI list. Their START/STOP reports a state the format can't follow yet."),
         ("Seventy, Seventy-Two, Seventy-Two MKII", "No MIDI list, and no capture of the mixer section."),
+    ]),
+    ("Denon DJ", [
+        ("SC5000, SC6000, Prime 4, Prime 2, Prime GO, SC Live", "Denon publishes no MIDI list for its Engine DJ hardware."),
+        ("X1800, X1850", "Their guides cover MIDI clock only, not controls."),
+        ("DN-HC5000", "HID only, with no public specification."),
+    ]),
+    ("Hercules", [
+        ("DJControl Inpulse T7, Inpulse 200 MK2, Inpulse 300 MK2, Mix, Mix Ultra", "Hercules publishes no MIDI list or mapping file for them."),
     ]),
 ]
 
@@ -177,6 +251,8 @@ def kind_of(d):
         return "aio"
     if "PLX-" in n or "RMX-" in n:
         return "other"
+    if re.search(r"DN-S1200|DN-S3700|SC2900|SC3900", n):
+        return "player"
     if re.search(r"DDJ-(SP1|XP1|XP2)", n):
         return "addon"
     if d["kind"] == "mixer":
@@ -260,15 +336,19 @@ def esc(s):
 def row(d):
     k = kind_of(d)
     file = d["file"]
-    since = "0.1.0" if file in SINCE_0_1 else "0.2.0"
-    avail = f'<span class="chip st-old">Since {since}</span>'
-    avail_key = "old"
+    if file in NEW_FILES:
+        avail = f'<span class="chip st-new">New in {NEW_IN}</span>'
+        avail_key = "new"
+    else:
+        since = "0.1.0" if file in SINCE_0_1 else "0.2.0"
+        avail = f'<span class="chip st-old">Since {since}</span>'
+        avail_key = "old"
     if file in IMPROVED:
         avail += f' <span class="chip st-new">Improved in {IMPROVED_IN}</span>'
         avail_key = "new"
     url = first_url(d["source"])
     if d["tier"] == "community":
-        src_label = "Published capture"
+        src_label = "Published capture" if d["vendor"] == "Rane" else "Inferred"
         src_class = "st-comm"
     else:
         src_label = "Manufacturer spec"
@@ -317,6 +397,7 @@ def build():
     pioneer = sum(1 for d in data if d["vendor"] in ("Pioneer DJ", "AlphaTheta"))
     rane = sum(1 for d in data if d["vendor"] == "Rane")
     new_pr = sum(1 for d in data if d["file"] not in SINCE_0_1)
+    added = sum(1 for d in data if d["file"] in NEW_FILES)
 
     sections = []
     deck_tag = 1
@@ -354,7 +435,7 @@ def build():
 
     page = TEMPLATE.format(
         total=total, in_rel=in_rel, new=new, pioneer=pioneer, rane=rane,
-        new_pr=new_pr, release=RELEASE, improved_in=IMPROVED_IN,
+        new_pr=new_pr, release=RELEASE, improved_in=IMPROVED_IN, new_in=NEW_IN, added=added,
         sections="".join(sections), unsupported=unsupported,
     )
     (ROOT / "controllers.html").write_text(page)
@@ -421,17 +502,18 @@ TEMPLATE = """<!doctype html>
           <div><dt>Mapped</dt><dd>{total}</dd></div>
           <div><dt>Pioneer / AlphaTheta</dt><dd>{pioneer}</dd></div>
           <div><dt>Rane</dt><dd>{rane}</dd></div>
-          <div><dt>Improved in {improved_in}</dt><dd>{new}</dd></div>
+          <div><dt>New in {new_in}</dt><dd>{added}</dd></div>
         </dl>
       </div>
 
       <div class="status-key">
+        <div class="key-item"><span class="chip st-new">New in {new_in}</span><p>{added} mappings added in version {new_in}: Denon DJ, Hercules, Rane and Pioneer DJ models whose MIDI numbers their makers have published.</p></div>
         <div class="key-item"><span class="chip st-new">Improved in {improved_in}</span><p>{new} mappings gained something in version {improved_in}: sound-card routing, MIC switches, fader start, per-deck vinyl mode or deck select. The Notes column says what. Every mapping on this page is in the {release} download.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.2.0</span><p>Added in 0.2.0, mostly Pioneer DJ, AlphaTheta and Rane.</p></div>
         <div class="key-item"><span class="chip st-old">Since 0.1.0</span><p>In Crossfade since the first release.</p></div>
         <div class="key-item"><span class="chip">Sound card</span><p>Listed under “What works” when Crossfade sets up the controller's master, headphone or timecode channels by itself. Untested on the hardware so far: please report if master or headphones come out of the wrong socket.</p></div>
-        <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list or manual. The chip links to the document.</p></div>
-        <div class="key-item"><span class="chip st-comm">Published capture</span><p>The manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit.</p></div>
+        <div class="key-item"><span class="chip st-doc">Manufacturer spec</span><p>Every MIDI number comes from the manufacturer's own MIDI list, manual or software mapping file. The chip links to the document.</p></div>
+        <div class="key-item"><span class="chip st-comm">Published capture</span><p>Published capture: the manufacturer publishes nothing, so the mapping comes from someone's recording of a real unit. Inferred: the manufacturer's only file gives the numbers but not what each control does.</p></div>
       </div>
 
       <p class="untested"><span class="dot warn" aria-hidden="true"></span><span><strong>None of these mappings has been tried on the real hardware yet.</strong> Each one is checked automatically: every control's messages are played through Crossfade and the decks must play, cue, scratch and mix. Simulated devices have been tested over real MIDI on macOS and Android. Try yours at home before a gig, and <a href="index.html#report">report anything that's wrong</a>.</span></p>
@@ -449,7 +531,7 @@ TEMPLATE = """<!doctype html>
       </div>
       <div class="segmented" role="group" aria-label="Version">
         <button type="button" class="seg" data-avail="all" aria-pressed="true">Any version</button>
-        <button type="button" class="seg" data-avail="new" aria-pressed="false">Improved in {improved_in}</button>
+        <button type="button" class="seg" data-avail="new" aria-pressed="false">New or improved</button>
       </div>
       <p class="filter-count" id="ctl-count" role="status" aria-live="polite"></p>
     </div>
