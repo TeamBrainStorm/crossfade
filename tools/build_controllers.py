@@ -17,8 +17,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE = "0.4.0.2"
-# The last release that changed mappings (0.4.0.2 changed none).
+RELEASE = "0.4.3"
+# The last release that changed mappings (0.4.3 changed none).
 IMPROVED_IN = "0.3.0"
 
 # Mapping files new in NEW_IN.
