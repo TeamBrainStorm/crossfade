@@ -27,7 +27,7 @@ body:
     id: version
     attributes:
       label: Crossfade version
-      value: "0.4.3.1"
+      value: "0.4.3.3"
     validations:
       required: true
   - type: textarea
